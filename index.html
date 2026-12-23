@@ -6,28 +6,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b151d">
 <title>LAB SCIENCE GAMES</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
 :root {
   --bg:#0b151d;
   --panel:#111f29;
+  --panel2:#162833;
   --mint:#70e0bd;
+  --mint-dark:#153e36;
   --text:#eff8f5;
   --muted:#82969a;
   --line:rgba(255,255,255,.09);
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(55,132,111,.13),transparent 45%),
+    var(--bg);
   color:var(--text);
   font-family:'Outfit','Noto Sans KR',sans-serif;
 }
+
 .page {
-  width:min(100% - 36px, 760px);
+  width:min(100% - 36px,760px);
   margin:auto;
 }
+
 header {
   height:76px;
   display:flex;
@@ -35,239 +46,572 @@ header {
   align-items:center;
   border-bottom:1px solid var(--line);
 }
+
 .brand {
   display:flex;
   align-items:center;
   gap:10px;
   font-weight:800;
   letter-spacing:1px;
+  font-size:14px;
 }
+
 .logo {
-  width:34px;height:34px;
-  display:grid;place-items:center;
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
   border:1px solid var(--mint);
   color:var(--mint);
-  border-radius:10px;
-  font-size:19px;
+  border-radius:11px;
+  font-size:20px;
 }
+
 .live {
-  font:11px 'DM Mono',monospace;
+  font:10px 'DM Mono',monospace;
   color:var(--mint);
   letter-spacing:1px;
+  border:1px solid rgba(112,224,189,.25);
+  background:rgba(112,224,189,.06);
+  padding:8px 11px;
+  border-radius:30px;
 }
+
 .hero {
-  padding:76px 0 44px;
+  padding:76px 0 43px;
   text-align:center;
 }
+
 .eyebrow {
   color:var(--mint);
-  font:12px 'DM Mono',monospace;
+  font:11px 'DM Mono',monospace;
   letter-spacing:3px;
 }
+
 h1 {
-  font-size:clamp(42px,9vw,76px);
+  font-size:clamp(43px,10vw,76px);
   line-height:1.02;
   letter-spacing:-3px;
-  margin:22px 0 16px;
+  margin:23px 0 17px;
   font-weight:800;
 }
+
 h1 span { color:var(--mint); }
+
 .subtitle {
-  color:var(--muted);
-  font-size:13px;
+  color:#a2b7b3;
+  font-size:11px;
   letter-spacing:3px;
 }
+
 .intro {
-  color:#b1c1c0;
-  font-size:14px;
-  line-height:1.8;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
   margin:26px auto 0;
 }
-.register {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:25px;
-  margin:0 auto 50px;
-  max-width:480px;
+
+.divider {
+  width:38px;
+  height:2px;
+  background:var(--mint);
+  margin:28px auto 0;
+  border-radius:5px;
 }
+
+.register {
+  background:linear-gradient(145deg,#142630,#101c25);
+  border:1px solid rgba(112,224,189,.17);
+  border-radius:20px;
+  padding:27px;
+  margin:0 auto 57px;
+  max-width:490px;
+  box-shadow:0 18px 50px rgba(0,0,0,.16);
+}
+
 .section-label {
-  font:11px 'DM Mono',monospace;
+  font:10px 'DM Mono',monospace;
   color:var(--mint);
   letter-spacing:2px;
 }
+
 .register h2 {
-  font-size:21px;
-  margin:9px 0 20px;
+  font-size:22px;
+  margin:10px 0 7px;
 }
+
+.register-desc {
+  color:var(--muted);
+  font-size:12px;
+  margin:0 0 24px;
+}
+
 label {
   display:block;
   font-size:12px;
-  color:var(--muted);
+  color:#b7c9c5;
   margin-bottom:9px;
 }
+
 input {
   width:100%;
   padding:16px;
   border:1px solid var(--line);
   background:#0b151d;
-  border-radius:10px;
+  border-radius:11px;
   color:white;
   outline:none;
-  font:15px inherit;
+  font:14px 'Noto Sans KR',sans-serif;
+  transition:.2s;
 }
-input:focus { border-color:var(--mint); }
+
+input:focus {
+  border-color:var(--mint);
+  box-shadow:0 0 0 3px rgba(112,224,189,.08);
+}
+
+input::placeholder { color:#60747a; }
+
 button {
   width:100%;
   border:0;
-  border-radius:10px;
+  border-radius:11px;
   background:var(--mint);
   color:#092018;
   font-weight:800;
-  font-size:15px;
-  padding:16px;
+  font-size:14px;
+  padding:17px;
   margin-top:13px;
   cursor:pointer;
+  transition:.2s;
 }
+
+button:hover:not(:disabled) {
+  background:#91efd0;
+  transform:translateY(-1px);
+}
+
 button:disabled {
   opacity:.55;
   cursor:not-allowed;
 }
+
 .notice {
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   text-align:center;
-  margin:13px 0 0;
+  margin:14px 0 0;
+  line-height:1.6;
 }
+
+.message {
+  display:none;
+  margin-top:17px;
+  padding:17px;
+  border-radius:12px;
+  background:rgba(112,224,189,.08);
+  border:1px solid rgba(112,224,189,.22);
+}
+
+.message.show { display:block; }
+
+.message-title {
+  color:var(--mint);
+  font-weight:800;
+  font-size:13px;
+}
+
+.participant-number {
+  font:18px 'DM Mono',monospace;
+  color:white;
+  margin-top:10px;
+  letter-spacing:1px;
+  word-break:break-all;
+}
+
+.message-desc {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:8px;
+}
+
+.error {
+  color:#ff9999;
+  font-size:12px;
+  margin-top:13px;
+  display:none;
+  line-height:1.6;
+}
+
+.error.show { display:block; }
+
 .events {
   padding-bottom:55px;
 }
+
 .events-head {
   display:flex;
   justify-content:space-between;
   align-items:end;
-  margin-bottom:18px;
+  margin-bottom:19px;
 }
-.events h2 { font-size:22px;margin:0; }
+
+.events h2 {
+  font-size:21px;
+  margin:0;
+  letter-spacing:-.5px;
+}
+
 .events-head small {
   color:var(--muted);
-  font:10px 'DM Mono',monospace;
+  font:9px 'DM Mono',monospace;
 }
+
 .event-list {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10px;
+  gap:11px;
 }
+
 .event {
+  position:relative;
+  overflow:hidden;
   background:var(--panel);
   border:1px solid var(--line);
-  padding:17px;
-  border-radius:13px;
-  min-height:110px;
+  padding:19px;
+  border-radius:15px;
+  min-height:119px;
+  transition:.2s;
 }
+
+.event:hover {
+  border-color:rgba(112,224,189,.35);
+  background:var(--panel2);
+}
+
 .event:last-child { grid-column:1/-1; }
+
 .event-num {
-  font:11px 'DM Mono',monospace;
+  font:10px 'DM Mono',monospace;
   color:var(--mint);
+  letter-spacing:1px;
 }
+
 .event-name {
-  font-weight:700;
-  font-size:16px;
-  margin-top:15px;
+  font-weight:800;
+  font-size:15px;
+  margin-top:16px;
 }
+
 .event-desc {
   color:var(--muted);
   font-size:11px;
-  margin-top:5px;
+  margin-top:6px;
 }
+
+.event-mark {
+  position:absolute;
+  right:15px;
+  top:14px;
+  color:rgba(112,224,189,.12);
+  font:25px 'DM Mono',monospace;
+}
+
+.rules {
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:45px;
+}
+
+.rules-title {
+  font:10px 'DM Mono',monospace;
+  color:var(--mint);
+  letter-spacing:2px;
+  margin-bottom:13px;
+}
+
+.rules p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  margin:0;
+}
+
 footer {
   border-top:1px solid var(--line);
-  padding:22px 0 35px;
+  padding:23px 0 35px;
   color:var(--muted);
-  font:10px 'DM Mono',monospace;
+  font:9px 'DM Mono',monospace;
   text-align:center;
+  letter-spacing:1px;
 }
-@media(max-width:420px) {
-  .hero {padding-top:58px;}
-  .register {padding:20px;}
-  .event {padding:14px;}
+
+@media(max-width:480px) {
+  .hero {padding-top:60px;}
+  .register {padding:22px;}
+  .event {padding:15px;min-height:112px;}
+  .event-name {font-size:13px;}
+  .event-desc {font-size:10px;}
+  .events h2 {font-size:19px;}
+}
+
+@media(max-width:350px) {
+  .event-list {grid-template-columns:1fr;}
+  .event:last-child {grid-column:auto;}
 }
 </style>
 </head>
+
 <body>
 <div class="page">
-  <header>
-    <div class="brand">
-      <div class="logo">⌬</div>
-      LAB SCIENCE GAMES
+
+<header>
+  <div class="brand">
+    <div class="logo">⌬</div>
+    LAB SCIENCE GAMES
+  </div>
+  <div class="live">● CHAMPIONSHIP</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">LIFE SCIENCE CHAMPIONSHIP</div>
+
+  <h1>
+    THINK.<br>
+    <span>PLAY.</span><br>
+    DISCOVER.
+  </h1>
+
+  <div class="subtitle">YOUR SCIENCE. YOUR RECORD.</div>
+
+  <p class="intro">
+    다섯 가지 생명과학 미션에 도전하라.<br>
+    모든 종목을 완주하고 최고의 기록을 세워라.
+  </p>
+
+  <div class="divider"></div>
+</section>
+
+<section class="register">
+  <div class="section-label">PARTICIPANT ENTRY / 001</div>
+
+  <h2>대회 참가하기</h2>
+  <p class="register-desc">
+    사용할 닉네임을 입력하고 대회에 등록하세요.
+  </p>
+
+  <form id="registerForm">
+    <label for="nickname">참가자 닉네임</label>
+
+    <input
+      id="nickname"
+      type="text"
+      maxlength="12"
+      minlength="2"
+      placeholder="2~12자 닉네임 입력"
+      autocomplete="off"
+      required
+    >
+
+    <button id="startBtn" type="submit">
+      참가 등록하기 →
+    </button>
+  </form>
+
+  <div class="error" id="errorMessage"></div>
+
+  <div class="message" id="successMessage">
+    <div class="message-title">✓ 참가 등록 완료</div>
+    <div class="participant-number" id="participantNumber"></div>
+    <div class="message-desc">
+      참가번호가 발급되었습니다. 이 번호를 기억해 주세요.
     </div>
-    <div class="live">● CHAMPIONSHIP</div>
-  </header>
+  </div>
 
-  <main>
-    <section class="hero">
-      <div class="eyebrow">LIFE SCIENCE CHAMPIONSHIP</div>
-      <h1>THINK.<br><span>PLAY.</span><br>DISCOVER.</h1>
-      <div class="subtitle">YOUR SCIENCE. YOUR RECORD.</div>
-      <p class="intro">
-        다섯 가지 생명과학 미션에 도전하라.<br>
-        모든 종목을 완주하고 최고의 기록을 세워라.
-      </p>
-    </section>
+  <p class="notice" id="notice">
+    닉네임은 2~12자이며 한글, 영문, 숫자, _와 -를 사용할 수 있습니다.
+  </p>
+</section>
 
-    <section class="register">
-      <div class="section-label">PARTICIPANT ENTRY</div>
-      <h2>대회 참가하기</h2>
-      <label for="nickname">사용할 닉네임</label>
-      <input id="nickname" maxlength="12"
-        placeholder="닉네임을 입력하세요"
-        autocomplete="off">
-      <button id="startBtn" type="button">
-        참가 등록 기능 준비 중
-      </button>
-      <p class="notice">
-        현재 화면은 개발 중인 미리보기입니다.
-      </p>
-    </section>
+<section class="events">
+  <div class="events-head">
+    <h2>THE 5 EVENTS</h2>
+    <small>01 — 05 / CHALLENGE</small>
+  </div>
 
-    <section class="events">
-      <div class="events-head">
-        <h2>THE 5 EVENTS</h2>
-        <small>01 — 05 / CHALLENGE</small>
-      </div>
-      <div class="event-list">
-        <div class="event">
-          <div class="event-num">EVENT 01</div>
-          <div class="event-name">PROTEIN RUSH</div>
-          <div class="event-desc">아미노산 연결 미션</div>
-        </div>
-        <div class="event">
-          <div class="event-num">EVENT 02</div>
-          <div class="event-name">PIPETTE MASTER</div>
-          <div class="event-desc">정밀한 피펫팅 미션</div>
-        </div>
-        <div class="event">
-          <div class="event-num">EVENT 03</div>
-          <div class="event-name">COLONY COUNT</div>
-          <div class="event-desc">세균 집락 계수 미션</div>
-        </div>
-        <div class="event">
-          <div class="event-num">EVENT 04</div>
-          <div class="event-name">DNA MATCH</div>
-          <div class="event-desc">상보적 염기쌍 찾기</div>
-        </div>
-        <div class="event">
-          <div class="event-num">EVENT 05</div>
-          <div class="event-name">CELL SORTER</div>
-          <div class="event-desc">세포 분류 미션</div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <div class="event-list">
 
-  <footer>
-    LAB SCIENCE GAMES · LIFE SCIENCE CHAMPIONSHIP
-  </footer>
+    <div class="event">
+      <div class="event-num">EVENT 01</div>
+      <div class="event-mark">01</div>
+      <div class="event-name">PROTEIN RUSH</div>
+      <div class="event-desc">아미노산 연결 미션</div>
+    </div>
+
+    <div class="event">
+      <div class="event-num">EVENT 02</div>
+      <div class="event-mark">02</div>
+      <div class="event-name">PIPETTE MASTER</div>
+      <div class="event-desc">정밀한 피펫팅 미션</div>
+    </div>
+
+    <div class="event">
+      <div class="event-num">EVENT 03</div>
+      <div class="event-mark">03</div>
+      <div class="event-name">COLONY COUNT</div>
+      <div class="event-desc">세균 집락 계수 미션</div>
+    </div>
+
+    <div class="event">
+      <div class="event-num">EVENT 04</div>
+      <div class="event-mark">04</div>
+      <div class="event-name">DNA MATCH</div>
+      <div class="event-desc">상보적 염기쌍 찾기</div>
+    </div>
+
+    <div class="event">
+      <div class="event-num">EVENT 05</div>
+      <div class="event-mark">05</div>
+      <div class="event-name">CELL SORTER</div>
+      <div class="event-desc">세포 분류 미션</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="rules">
+  <div class="rules-title">COMPETITION GUIDE</div>
+  <p>
+    총 5개 종목을 순서대로 진행합니다.<br>
+    각 종목은 한 번씩 도전할 수 있으며,
+    모든 종목을 완료한 참가자만 공식 랭킹에 반영됩니다.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  LAB SCIENCE GAMES · LIFE SCIENCE CHAMPIONSHIP
+</footer>
+
 </div>
+
+<script>
+const API_URL =
+  'https://script.google.com/macros/s/AKfycbxi6u3CqxRu3fwkWZngW-F3vIfMSbYBhFHqrQRMbpVe-c4qy-eSr6JzBXUYEiNHzy6y/exec';
+
+const form = document.getElementById('registerForm');
+const nicknameInput = document.getElementById('nickname');
+const startBtn = document.getElementById('startBtn');
+const errorMessage = document.getElementById('errorMessage');
+const successMessage = document.getElementById('successMessage');
+const participantNumber = document.getElementById('participantNumber');
+const notice = document.getElementById('notice');
+
+let registering = false;
+let registered = false;
+
+function showError(message) {
+  errorMessage.textContent = message;
+  errorMessage.classList.add('show');
+}
+
+function hideError() {
+  errorMessage.textContent = '';
+  errorMessage.classList.remove('show');
+}
+
+function registerParticipant(nickname) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    let finished = false;
+
+    const timeout = setTimeout(() => {
+      finish();
+      reject(new Error('응답 시간이 초과되었습니다. 다시 시도해 주세요.'));
+    }, 15000);
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      script.remove();
+      delete window.__lsgRegisterCallback;
+    }
+
+    window.__lsgRegisterCallback = (result) => {
+      finish();
+      resolve(result);
+    };
+
+    script.onerror = () => {
+      finish();
+      reject(new Error('서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'));
+    };
+
+    script.src =
+      API_URL +
+      '?action=register' +
+      '&nickname=' + encodeURIComponent(nickname) +
+      '&callback=__lsgRegisterCallback' +
+      '&_=' + Date.now();
+
+    document.body.appendChild(script);
+  });
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (registering || registered) return;
+
+  const nickname = nicknameInput.value.trim();
+
+  if (nickname.length < 2 || nickname.length > 12) {
+    showError('닉네임은 2~12자로 입력해 주세요.');
+    return;
+  }
+
+  if (!/^[가-힣a-zA-Z0-9_-]+$/.test(nickname)) {
+    showError('사용할 수 없는 문자가 포함되어 있습니다.');
+    return;
+  }
+
+  hideError();
+  registering = true;
+  startBtn.disabled = true;
+  startBtn.textContent = '등록 처리 중...';
+
+  try {
+    const result = await registerParticipant(nickname);
+
+    if (!result.success) {
+      throw new Error(result.message || '등록에 실패했습니다.');
+    }
+
+    registered = true;
+    nicknameInput.readOnly = true;
+
+    participantNumber.textContent = result.participantId;
+    successMessage.classList.add('show');
+
+    startBtn.textContent = '등록 완료 ✓';
+    notice.textContent = '참가 등록이 정상적으로 완료되었습니다.';
+
+  } catch (error) {
+    showError(error.message || '등록 중 오류가 발생했습니다.');
+    startBtn.disabled = false;
+    startBtn.textContent = '다시 시도하기 →';
+
+  } finally {
+    registering = false;
+  }
+});
+</script>
+
 </body>
 </html>
