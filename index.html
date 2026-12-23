@@ -462,9 +462,7 @@ input[type=range]{
   font:10px 'DM Mono';
 }
 
-/* =====================================================
-   COLONY COUNT / PETRI DISH
-===================================================== */
+/* COLONY COUNT / PETRI DISH */
 
 .colony-guide{
   display:grid;
@@ -572,7 +570,6 @@ input[type=range]{
   -webkit-tap-highlight-color:transparent;
 }
 
-/* 실제 집락의 형태 */
 .spot.colony-smooth{
   border-radius:50%;
   border:1px solid #a99a6c;
@@ -612,7 +609,6 @@ input[type=range]{
   box-shadow:0 1px 3px #304b3d66;
 }
 
-/* 집락이 아닌 기포·잔해·섬유·얼룩 */
 .spot.artifact-bubble{
   border-radius:50%;
   border:2px solid #8fa5a0;
@@ -659,7 +655,6 @@ input[type=range]{
   transform:translate(-50%,-50%) scale(1.25);
 }
 
-/* 제출 후 정답 확인 */
 .spot.result-correct{
   outline:3px solid #16a875;
   outline-offset:2px;
@@ -1025,6 +1020,16 @@ footer{
     </form>
 
     <div class="error" id="registerError"></div>
+
+    <!-- 저장된 참가 정보가 있을 때만 표시 -->
+    <button
+      class="btn secondary hidden"
+      id="resumeBtn"
+      type="button"
+      style="width:100%;margin-top:10px"
+    >
+      기존 참가자로 이어하기 ↗
+    </button>
   </div>
 
   <div class="events">
@@ -1270,6 +1275,67 @@ function loadSession() {
     return JSON.parse(localStorage.getItem('lsg_participant') || 'null');
   } catch (_) {
     return null;
+  }
+}
+
+/* 저장된 참가 정보가 있을 때 이어하기 버튼 표시 */
+function updateResumeButton() {
+  const saved = loadSession();
+
+  const hasSavedSession = !!(
+    saved &&
+    saved.participantId &&
+    saved.sessionToken
+  );
+
+  $('resumeBtn').classList.toggle(
+    'hidden',
+    !hasSavedSession
+  );
+}
+
+/* 사용자가 직접 눌렀을 때만 기존 세션 복구 */
+async function resumeSavedSession() {
+  const saved = loadSession();
+
+  if (
+    !saved ||
+    !saved.participantId ||
+    !saved.sessionToken
+  ) {
+    setError('registerError','저장된 참가 정보가 없습니다.');
+    updateResumeButton();
+    return;
+  }
+
+  $('resumeBtn').disabled = true;
+  $('registerBtn').disabled = true;
+
+  setError('registerError','참가 정보를 확인하고 있습니다.');
+
+  try {
+    participant = saved;
+
+    await refreshProgress();
+
+    setError('registerError','');
+    showDashboard();
+
+  } catch (error) {
+    participant = null;
+    progress = null;
+
+    setError(
+      'registerError',
+      '참가 정보를 확인하지 못했습니다: ' + error.message
+    );
+
+    // 인증 실패 시에도 저장된 정보는 자동 삭제하지 않음
+    updateResumeButton();
+
+  } finally {
+    $('resumeBtn').disabled = false;
+    $('registerBtn').disabled = false;
   }
 }
 
@@ -2081,6 +2147,9 @@ $('registerForm').addEventListener('submit',async event => {
   }
 });
 
+/* 기존 참가자로 이어하기 */
+$('resumeBtn').addEventListener('click',resumeSavedSession);
+
 $('startBtn').addEventListener('click',async () => {
   $('startBtn').disabled = true;
 
@@ -2126,33 +2195,19 @@ $('viewRankingBtn').addEventListener('click',() => {
 
 /* =====================================================
    RESTORE SESSION
+   접속 시 자동 로그인하지 않고 홈 화면 유지
 ===================================================== */
 
-(async function restoreSession() {
-  const saved = loadSession();
+(function initializeHome() {
+  participant = null;
+  progress = null;
+  challenge = null;
+  gameData = null;
 
-  if (
-    saved &&
-    saved.participantId &&
-    saved.sessionToken
-  ) {
-    participant = saved;
+  clearInterval(timerId);
 
-    try {
-      await refreshProgress();
-      showDashboard();
-    } catch (error) {
-      console.error('세션 복구 실패:',error);
-
-      localStorage.removeItem('lsg_participant');
-      participant = null;
-      progress = null;
-
-      showOnly('home');
-    }
-  } else {
-    showOnly('home');
-  }
+  showOnly('home');
+  updateResumeButton();
 })();
 
 </script>
