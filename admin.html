@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<title>LSG · ADMIN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Noto+Sans+KR:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07131f;--panel:#102536;--line:#294354;
+  --mint:#53e0b1;--text:#edf8f5;--muted:#91a8b4;
+  --red:#ff858b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto;padding:30px 0}
+.brand{font:800 16px Outfit;letter-spacing:2px;margin-bottom:30px}
+.brand span{color:var(--mint)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.hidden{display:none!important}
+h1{font:800 26px Outfit;margin:0 0 8px}
+h2{font:700 17px Outfit;margin:24px 0 12px}
+.muted{color:var(--muted);font-size:13px}
+.field{display:flex;gap:9px;margin-top:18px}
+input{background:#071521;border:1px solid var(--line);border-radius:10px;padding:13px;color:white;flex:1;min-width:0}
+.btn{border:0;border-radius:10px;padding:13px 18px;background:var(--mint);font-weight:800;cursor:pointer}
+.error{color:var(--red);font-size:12px;margin-top:10px;min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#091b28;border:1px solid var(--line);padding:17px;border-radius:13px}
+.stat small{color:var(--muted);font:10px 'DM Mono'}
+.stat strong{display:block;font:800 28px Outfit;margin-top:8px;color:var(--mint)}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:580px;font-size:12px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{font:10px 'DM Mono';color:var(--muted)}
+td:last-child{text-align:right}
+@media(max-width:550px){
+  .stats{grid-template-columns:1fr}
+  .field{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">LAB <span>SCIENCE</span> GAMES / ADMIN</div>
+
+  <section id="login" class="panel">
+    <h1>관리자 로그인</h1>
+    <div class="muted">관리자 PIN을 입력하세요.</div>
+    <form id="loginForm">
+      <div class="field">
+        <input id="pin" type="password" placeholder="ADMIN PIN">
+        <button class="btn">로그인</button>
+      </div>
+    </form>
+    <div id="loginError" class="error"></div>
+  </section>
+
+  <section id="content" class="hidden">
+    <div class="panel">
+      <h1>운영 현황</h1>
+      <div class="muted">참가 등록 및 완주 현황</div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>TOTAL PARTICIPANTS</small>
+          <strong id="total">0</strong>
+        </div>
+        <div class="stat">
+          <small>IN PROGRESS</small>
+          <strong id="progress">0</strong>
+        </div>
+        <div class="stat">
+          <small>COMPLETED</small>
+          <strong id="completed">0</strong>
+        </div>
+      </div>
+
+      <button class="btn" id="reload" style="margin-top:18px">
+        현황 새로고침
+      </button>
+      <div id="dataError" class="error"></div>
+    </div>
+
+    <div class="panel">
+      <h2>참가자 목록</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>참가번호</th>
+              <th>닉네임</th>
+              <th>상태</th>
+              <th>총점</th>
+              <th>등록 시간</th>
+            </tr>
+          </thead>
+          <tbody id="participants"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>공식 랭킹</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>순위</th><th>닉네임</th><th>총점</th></tr>
+          </thead>
+          <tbody id="leaderboard"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const API_URL =
+'https://script.google.com/macros/s/AKfycbxi6u3CqxRu3fwkWZngW-F3vIfMSbYBhFHqrQRMbpVe-c4qy-eSr6JzBXUYEiNHzy6y/exec';
+
+let adminToken=null;
+
+function api(params){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    let done=false;
+
+    const cleanup=()=>{
+      script.remove();
+      clearTimeout(timeout);
+      window.__lsgCallback=undefined;
+    };
+
+    const timeout=setTimeout(()=>{
+      if(done)return;
+      done=true;
+      cleanup();
+      reject(new Error('응답 시간 초과'));
+    },15000);
+
+    window.__lsgCallback=data=>{
+      if(done)return;
+      done=true;
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror=()=>{
+      if(done)return;
+      done=true;
+      cleanup();
+      reject(new Error('서버 연결 실패'));
+    };
+
+    script.src=API_URL+'?'+new URLSearchParams({
+      ...params,callback:'__lsgCallback',_:Date.now()
+    });
+
+    document.head.appendChild(script);
+  });
+}
+
+function escapeHtml(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+async function loadData(){
+  const data=await api({
+    action:'adminData',
+    adminToken:adminToken
+  });
+
+  if(!data.success)throw new Error(data.message);
+
+  document.getElementById('total').textContent=data.stats.participants;
+  document.getElementById('progress').textContent=data.stats.inProgress;
+  document.getElementById('completed').textContent=data.stats.completed;
+
+  document.getElementById('participants').innerHTML=
+    data.participants.map(p=>`
+      <tr>
+        <td>${escapeHtml(p.participantId)}</td>
+        <td>${escapeHtml(p.nickname)}</td>
+        <td>${escapeHtml(p.status)}</td>
+        <td>${Number(p.totalScore).toLocaleString()}</td>
+        <td>${p.registeredAt?new Date(p.registeredAt).toLocaleString('ko-KR'):'-'}</td>
+      </tr>
+    `).join('');
+
+  document.getElementById('leaderboard').innerHTML=
+    data.leaderboard.map((p,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td>${escapeHtml(p.nickname)}</td>
+        <td>${Number(p.totalScore).toLocaleString()} PTS</td>
+      </tr>
+    `).join('');
+}
+
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  document.getElementById('loginError').textContent='';
+
+  try{
+    const data=await api({
+      action:'adminLogin',
+      pin:document.getElementById('pin').value
+    });
+
+    if(!data.success)throw new Error(data.message);
+
+    adminToken=data.adminToken;
+    await loadData();
+
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('content').classList.remove('hidden');
+
+  }catch(error){
+    document.getElementById('loginError').textContent=error.message;
+  }
+});
+
+document.getElementById('reload').addEventListener('click',async()=>{
+  try{
+    await loadData();
+    document.getElementById('dataError').textContent='';
+  }catch(error){
+    document.getElementById('dataError').textContent=error.message;
+  }
+});
+</script>
+</body>
+</html>
