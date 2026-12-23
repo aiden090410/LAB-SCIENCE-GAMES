@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -330,9 +331,7 @@ input:focus{border-color:var(--mint)}
   margin-bottom:18px;
 }
 
-.game-area{
-  min-height:300px;
-}
+.game-area{min-height:300px}
 
 .game-section-title{
   color:var(--mint);
@@ -367,9 +366,7 @@ input:focus{border-color:var(--mint)}
   color:white;
 }
 
-.sequence-cell.active{
-  outline:2px solid var(--yellow);
-}
+.sequence-cell.active{outline:2px solid var(--yellow)}
 
 .card-grid{
   display:grid;
@@ -411,6 +408,8 @@ input:focus{border-color:var(--mint)}
 .game-toolbar{
   display:flex;
   justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
   gap:8px;
   margin-top:15px;
 }
@@ -463,6 +462,71 @@ input[type=range]{
   font:10px 'DM Mono';
 }
 
+/* =====================================================
+   COLONY COUNT / PETRI DISH
+===================================================== */
+
+.colony-guide{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin:14px 0;
+}
+
+.guide-card{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:#091b28;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:11px;
+  min-width:0;
+}
+
+.guide-symbol{
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#d6dfca;
+  position:relative;
+}
+
+.guide-symbol.colony-demo:before{
+  content:"";
+  width:20px;
+  height:20px;
+  border-radius:48%;
+  background:radial-gradient(circle at 35% 30%,#fff9d9,#d9c58b 75%);
+  border:1px solid #a99b70;
+  box-shadow:0 1px 4px #43504455;
+}
+
+.guide-symbol.artifact-demo:before{
+  content:"";
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  border:2px solid #849a9c;
+  background:radial-gradient(circle,#e4e9d7 25%,#aebbb0 65%,#879b9a);
+}
+
+.guide-card strong{
+  display:block;
+  font-size:11px;
+  margin-bottom:3px;
+}
+
+.guide-card small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+}
+
 .plate{
   width:min(100%,430px);
   aspect-ratio:1;
@@ -470,38 +534,250 @@ input[type=range]{
   position:relative;
   border-radius:50%;
   background:
-    radial-gradient(circle,#d9e4d4 0%,#b9d2c4 67%,#739a8c 69%,#254d4a 72%,#102a32 74%);
+    radial-gradient(circle at 46% 43%,#e3e8d7 0%,#d2dfd0 53%,#b8d0c2 68%,#779c8f 70%,#355e59 73%,#17343a 75%);
   border:7px solid #476d70;
   box-shadow:0 0 35px #53e0b122,inset 0 0 20px #0004;
   overflow:hidden;
 }
 
+.plate:before{
+  content:"";
+  position:absolute;
+  inset:8%;
+  border-radius:50%;
+  border:1px solid #f2f5e766;
+  pointer-events:none;
+}
+
+.plate:after{
+  content:"";
+  position:absolute;
+  inset:13%;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 25% 35%,#ffffff16,transparent 25%),
+    radial-gradient(ellipse at 75% 68%,#6d92741a,transparent 30%);
+  pointer-events:none;
+}
+
 .spot{
   position:absolute;
   transform:translate(-50%,-50%);
-  border:2px solid #4f7868;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#d2d7b9 65%,#9ba88d);
-  box-shadow:0 1px 4px #203a31;
   padding:0;
   min-width:0;
   min-height:0;
-  transition:.12s;
+  border:0;
+  z-index:2;
+  transition:transform .12s,outline .12s,filter .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* 실제 집락의 형태 */
+.spot.colony-smooth{
+  border-radius:50%;
+  border:1px solid #a99a6c;
+  background:
+    radial-gradient(circle at 32% 28%,#fffde8 0%,#f0e7c5 35%,#d8c995 75%,#b9aa79 100%);
+  box-shadow:
+    inset 1px 1px 2px #ffffffbb,
+    inset -1px -2px 3px #94865d88,
+    0 1px 3px #304b3d66;
+}
+
+.spot.colony-rough{
+  border-radius:43% 57% 49% 51% / 53% 42% 58% 47%;
+  border:1px solid #a99b72;
+  background:
+    radial-gradient(circle at 35% 30%,#fff9dc 0%,#e9dcb2 45%,#c8b98c 100%);
+  box-shadow:
+    inset 0 0 3px #fff9,
+    0 1px 3px #304b3d66;
+}
+
+.spot.colony-lobed{
+  border-radius:38% 62% 44% 56% / 58% 39% 61% 42%;
+  border:1px solid #a99a70;
+  background:
+    radial-gradient(circle at 35% 30%,#fffce7 0%,#eadfbf 50%,#c4b487 100%);
+  box-shadow:
+    inset 0 0 3px #fff9,
+    0 1px 3px #304b3d66;
+}
+
+.spot.colony-small{
+  border-radius:50%;
+  border:1px solid #b1a47d;
+  background:
+    radial-gradient(circle at 35% 30%,#fffde9,#e6d9b6 75%,#c7b88d);
+  box-shadow:0 1px 3px #304b3d66;
+}
+
+/* 집락이 아닌 기포·잔해·섬유·얼룩 */
+.spot.artifact-bubble{
+  border-radius:50%;
+  border:2px solid #8fa5a0;
+  background:
+    radial-gradient(circle at 35% 30%,#f6f8e8 0%,#dce4d7 38%,#a7bcb3 70%,#819c96 100%);
+  box-shadow:
+    inset 1px 1px 3px #ffffffdd,
+    inset -2px -2px 4px #6d8a8066,
+    0 1px 3px #304b3d55;
+}
+
+.spot.artifact-debris{
+  border-radius:35% 60% 45% 30%;
+  border:1px solid #89988c;
+  background:
+    linear-gradient(135deg,#b6c2a8,#899b8b 55%,#c2cbb0);
+  box-shadow:0 1px 3px #304b3d66;
+}
+
+.spot.artifact-fiber{
+  border-radius:50%;
+  border:1px solid #82958c;
+  background:linear-gradient(90deg,#a5b49f,#d2d9c0,#879b8b);
+  height:4px!important;
+  box-shadow:0 1px 2px #304b3d66;
+}
+
+.spot.artifact-stain{
+  border-radius:44% 56% 62% 38% / 55% 38% 62% 45%;
+  border:1px dashed #9ca995;
+  background:
+    radial-gradient(ellipse at 40% 40%,#b6c4a8aa,#9eae9c77 65%,#879a8a55);
+  box-shadow:inset 0 0 5px #718c7866;
 }
 
 .spot.selected{
   outline:3px solid #0e9f76;
-  background:#53e0b1;
-  box-shadow:0 0 12px #1da982;
+  outline-offset:2px;
+  filter:brightness(1.12);
+  z-index:4;
 }
 
-.spot:active{transform:translate(-50%,-50%) scale(1.3)}
+.spot:active{
+  transform:translate(-50%,-50%) scale(1.25);
+}
+
+/* 제출 후 정답 확인 */
+.spot.result-correct{
+  outline:3px solid #16a875;
+  outline-offset:2px;
+  z-index:4;
+}
+
+.spot.result-false{
+  outline:3px solid #e34e5b;
+  outline-offset:2px;
+  filter:saturate(.7);
+  z-index:4;
+}
+
+.spot.result-missed{
+  outline:3px solid #e6a52f;
+  outline-offset:2px;
+  z-index:4;
+}
+
+.spot.result-correct:after,
+.spot.result-false:after,
+.spot.result-missed:after{
+  position:absolute;
+  top:-9px;
+  right:-9px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#07131f;
+  font:bold 9px Arial;
+}
+
+.spot.result-correct:after{
+  content:"✓";
+  background:#53e0b1;
+}
+
+.spot.result-false:after{
+  content:"×";
+  background:#ff737d;
+}
+
+.spot.result-missed:after{
+  content:"!";
+  background:#ffd477;
+}
 
 .plate-help{
   text-align:center;
   color:var(--muted);
   font-size:12px;
   line-height:1.7;
+}
+
+.colony-count-display{
+  color:var(--mint);
+  font:12px 'DM Mono';
+  padding:9px 13px;
+  background:#0a1b28;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+
+.colony-legend{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 15px;
+  margin:13px 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.legend-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  display:inline-block;
+}
+
+.legend-colony{background:#e8d9ac;border:1px solid #a99a70}
+.legend-artifact{background:#a9b9aa;border:1px solid #81978a}
+.legend-selected{background:var(--mint)}
+
+.colony-result-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:18px 0;
+}
+
+.colony-result-item{
+  background:#091b28;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px 5px;
+  text-align:center;
+}
+
+.colony-result-item strong{
+  display:block;
+  font:700 18px 'DM Mono';
+  color:var(--mint);
+}
+
+.colony-result-item small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
 }
 
 .dna-layout{
@@ -529,9 +805,7 @@ input[type=range]{
   border:1px solid transparent;
 }
 
-.dna-row.active{
-  border-color:var(--yellow);
-}
+.dna-row.active{border-color:var(--yellow)}
 
 .dna-base{
   font:800 17px 'DM Mono';
@@ -620,9 +894,7 @@ input[type=range]{
   background:#302718;
 }
 
-.cell-card.assigned{
-  opacity:.4;
-}
+.cell-card.assigned{opacity:.4}
 
 .cell-card span{
   color:var(--mint);
@@ -715,8 +987,10 @@ footer{
   .sort-bin{min-height:75px}
   .score-grid{gap:5px}
   .score-item strong{font-size:14px}
+  .colony-guide{grid-template-columns:1fr}
+  .colony-result-summary{gap:5px}
+  .colony-result-item strong{font-size:15px}
 }
-
 </style>
 </head>
 
@@ -725,7 +999,7 @@ footer{
 
 <header>
   <div class="brand">LAB <span>SCIENCE</span> GAMES</div>
-  <div class="edition">LIFE SCIENCE CHAMPIONSHIP · V2.0</div>
+  <div class="edition">LIFE SCIENCE CHAMPIONSHIP · V2.1</div>
 </header>
 
 <section id="home">
@@ -840,6 +1114,8 @@ footer{
   <div class="score" id="resultScore"></div>
   <div class="sub" id="resultDetail"></div>
 
+  <div id="colonyResultVisual"></div>
+
   <div class="score-grid">
     <div class="score-item">
       <strong id="accuracyPoints">0</strong>
@@ -903,7 +1179,6 @@ let challenge = null;
 let gameData = null;
 let timerId = null;
 let secondsLeft = 180;
-let gameStarted = false;
 let submitting = false;
 
 let proteinSelected = [];
@@ -1128,6 +1403,7 @@ async function startCurrentEvent() {
 
 function resetGameState() {
   proteinSelected = [];
+
   pipetteValues = gameData.rounds
     ? gameData.rounds.map(() => 0)
     : [];
@@ -1155,6 +1431,8 @@ function resetGameState() {
 function startTimer() {
   clearInterval(timerId);
   updateTimer();
+
+  $('gameProgress').style.width = '0%';
 
   timerId = setInterval(() => {
     secondsLeft--;
@@ -1190,23 +1468,18 @@ function renderGame() {
     case 'PROTEIN_RUSH':
       renderProtein();
       break;
-
     case 'PIPETTE_MASTER':
       renderPipette();
       break;
-
     case 'COLONY_COUNT':
       renderColony();
       break;
-
     case 'DNA_MATCH':
       renderDna();
       break;
-
     case 'CELL_SORTER':
       renderCell();
       break;
-
     default:
       throw new Error('게임 유형을 확인할 수 없습니다.');
   }
@@ -1346,33 +1619,67 @@ function renderPipette() {
 ===================================================== */
 
 function renderColony() {
+  const points = gameData.points || [];
+
   $('gameArea').innerHTML = `
     <div class="game-section-title">PETRI DISH / SPECIMEN A</div>
 
+    <div class="colony-guide">
+      <div class="guide-card">
+        <div class="guide-symbol colony-demo"></div>
+        <div>
+          <strong>집락 후보</strong>
+          <small>독립된 경계, 둥근 형태, 내부 질감에 주목하세요.</small>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-symbol artifact-demo"></div>
+        <div>
+          <strong>비집락 요소 후보</strong>
+          <small>기포, 표면 잔해, 섬유형 흔적, 얼룩과 구분하세요.</small>
+        </div>
+      </div>
+    </div>
+
     <div class="plate" id="plate">
-      ${gameData.points.map(point => `
+      ${points.map(point => `
         <button
-          class="spot ${colonySelected.has(point.id)?'selected':''}"
+          class="spot ${point.appearance || 'colony-smooth'} ${colonySelected.has(point.id)?'selected':''}"
           data-spot="${point.id}"
           style="
             left:${point.x}%;
             top:${point.y}%;
             width:${point.size}px;
             height:${point.size}px;
+            transform:translate(-50%,-50%) rotate(${point.rotation || 0}deg);
           "
-          aria-label="집락 후보"
+          aria-label="관찰 요소 선택"
+          title="관찰 요소"
         ></button>
       `).join('')}
     </div>
 
+    <div class="colony-legend">
+      <span class="legend-item">
+        <i class="legend-dot legend-colony"></i> 집락 형태 예시
+      </span>
+      <span class="legend-item">
+        <i class="legend-dot legend-artifact"></i> 비집락 형태 예시
+      </span>
+      <span class="legend-item">
+        <i class="legend-dot legend-selected"></i> 내가 선택한 요소
+      </span>
+    </div>
+
     <div class="plate-help">
-      집락으로 판단되는 점을 모두 선택하세요.<br>
-      선택한 점은 민트색으로 표시됩니다.
+      형태와 경계를 관찰해 집락이라고 판단되는 요소를 선택하세요.<br>
+      선택한 요소를 다시 누르면 선택이 취소됩니다.
     </div>
 
     <div class="game-toolbar">
       <button class="small-btn" id="colonyClear">선택 초기화</button>
-      <span class="small-btn" id="colonyCount">
+      <span class="colony-count-display" id="colonyCount">
         선택 ${colonySelected.size}개
       </span>
     </div>
@@ -1581,29 +1888,19 @@ function renderCell() {
 function getGameActions() {
   switch (gameData.type) {
     case 'PROTEIN_RUSH':
-      return {
-        selected:proteinSelected
-      };
+      return { selected:proteinSelected };
 
     case 'PIPETTE_MASTER':
-      return {
-        values:pipetteValues
-      };
+      return { values:pipetteValues };
 
     case 'COLONY_COUNT':
-      return {
-        selected:Array.from(colonySelected)
-      };
+      return { selected:Array.from(colonySelected) };
 
     case 'DNA_MATCH':
-      return {
-        selected:dnaSelected
-      };
+      return { selected:dnaSelected };
 
     case 'CELL_SORTER':
-      return {
-        assignments:cellAssignments
-      };
+      return { assignments:cellAssignments };
 
     default:
       return {};
@@ -1645,6 +1942,95 @@ async function submitGame() {
   }
 }
 
+/* =====================================================
+   COLONY RESULT VISUALIZATION
+===================================================== */
+
+function renderColonyResult(result) {
+  const detail = result.detail || {};
+
+  const correctIds = new Set(detail.correctIds || []);
+  const falseIds = new Set(detail.falsePositiveIds || []);
+  const missedIds = new Set(detail.missedIds || []);
+
+  const points = gameData.points || [];
+
+  const correctCount = correctIds.size;
+  const falseCount = falseIds.size;
+  const missedCount = missedIds.size;
+
+  $('colonyResultVisual').innerHTML = `
+    <div class="game-section-title">SPECIMEN ANALYSIS RESULT</div>
+
+    <div class="colony-result-summary">
+      <div class="colony-result-item">
+        <strong>${correctCount}</strong>
+        <small>정확히 선택</small>
+      </div>
+      <div class="colony-result-item">
+        <strong>${falseCount}</strong>
+        <small>잘못 선택</small>
+      </div>
+      <div class="colony-result-item">
+        <strong>${missedCount}</strong>
+        <small>놓친 집락</small>
+      </div>
+    </div>
+
+    <div class="plate" id="resultPlate">
+      ${points.map(point => {
+        let statusClass = '';
+
+        if (correctIds.has(point.id)) {
+          statusClass = 'result-correct';
+        } else if (falseIds.has(point.id)) {
+          statusClass = 'result-false';
+        } else if (missedIds.has(point.id)) {
+          statusClass = 'result-missed';
+        }
+
+        return `
+          <div
+            class="spot ${point.appearance || 'colony-smooth'} ${statusClass}"
+            style="
+              left:${point.x}%;
+              top:${point.y}%;
+              width:${point.size}px;
+              height:${point.size}px;
+              transform:translate(-50%,-50%) rotate(${point.rotation || 0}deg);
+            "
+          ></div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="colony-legend">
+      <span class="legend-item">
+        <i class="legend-dot" style="background:#16a875"></i>
+        정확히 선택
+      </span>
+      <span class="legend-item">
+        <i class="legend-dot" style="background:#e34e5b"></i>
+        비집락 선택
+      </span>
+      <span class="legend-item">
+        <i class="legend-dot" style="background:#e6a52f"></i>
+        놓친 집락
+      </span>
+    </div>
+
+    <div class="plate-help">
+      초록색은 올바르게 선택한 집락,<br>
+      빨간색은 집락이 아닌데 선택한 요소,<br>
+      노란색은 선택하지 못한 집락입니다.
+    </div>
+  `;
+}
+
+/* =====================================================
+   RESULT
+===================================================== */
+
 function showResult(result) {
   $('resultTitle').textContent = result.eventName;
 
@@ -1663,6 +2049,12 @@ function showResult(result) {
 
   $('comboPoints').textContent =
     result.comboPoints;
+
+  $('colonyResultVisual').innerHTML = '';
+
+  if (result.eventId === 'COLONY_COUNT') {
+    renderColonyResult(result);
+  }
 
   $('continueBtn').textContent =
     result.finished ? '최종 결과 확인' : '다음 종목으로 →';
