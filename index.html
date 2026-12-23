@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b151d">
+<title>LAB SCIENCE GAMES</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#0b151d;
+  --panel:#111f29;
+  --mint:#70e0bd;
+  --text:#eff8f5;
+  --muted:#82969a;
+  --line:rgba(255,255,255,.09);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit','Noto Sans KR',sans-serif;
+}
+.page {
+  width:min(100% - 36px, 760px);
+  margin:auto;
+}
+header {
+  height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo {
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border:1px solid var(--mint);
+  color:var(--mint);
+  border-radius:10px;
+  font-size:19px;
+}
+.live {
+  font:11px 'DM Mono',monospace;
+  color:var(--mint);
+  letter-spacing:1px;
+}
+.hero {
+  padding:76px 0 44px;
+  text-align:center;
+}
+.eyebrow {
+  color:var(--mint);
+  font:12px 'DM Mono',monospace;
+  letter-spacing:3px;
+}
+h1 {
+  font-size:clamp(42px,9vw,76px);
+  line-height:1.02;
+  letter-spacing:-3px;
+  margin:22px 0 16px;
+  font-weight:800;
+}
+h1 span { color:var(--mint); }
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  letter-spacing:3px;
+}
+.intro {
+  color:#b1c1c0;
+  font-size:14px;
+  line-height:1.8;
+  margin:26px auto 0;
+}
+.register {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin:0 auto 50px;
+  max-width:480px;
+}
+.section-label {
+  font:11px 'DM Mono',monospace;
+  color:var(--mint);
+  letter-spacing:2px;
+}
+.register h2 {
+  font-size:21px;
+  margin:9px 0 20px;
+}
+label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:9px;
+}
+input {
+  width:100%;
+  padding:16px;
+  border:1px solid var(--line);
+  background:#0b151d;
+  border-radius:10px;
+  color:white;
+  outline:none;
+  font:15px inherit;
+}
+input:focus { border-color:var(--mint); }
+button {
+  width:100%;
+  border:0;
+  border-radius:10px;
+  background:var(--mint);
+  color:#092018;
+  font-weight:800;
+  font-size:15px;
+  padding:16px;
+  margin-top:13px;
+  cursor:pointer;
+}
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+.notice {
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+  margin:13px 0 0;
+}
+.events {
+  padding-bottom:55px;
+}
+.events-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:18px;
+}
+.events h2 { font-size:22px;margin:0; }
+.events-head small {
+  color:var(--muted);
+  font:10px 'DM Mono',monospace;
+}
+.event-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.event {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:17px;
+  border-radius:13px;
+  min-height:110px;
+}
+.event:last-child { grid-column:1/-1; }
+.event-num {
+  font:11px 'DM Mono',monospace;
+  color:var(--mint);
+}
+.event-name {
+  font-weight:700;
+  font-size:16px;
+  margin-top:15px;
+}
+.event-desc {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+footer {
+  border-top:1px solid var(--line);
+  padding:22px 0 35px;
+  color:var(--muted);
+  font:10px 'DM Mono',monospace;
+  text-align:center;
+}
+@media(max-width:420px) {
+  .hero {padding-top:58px;}
+  .register {padding:20px;}
+  .event {padding:14px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">
+      <div class="logo">⌬</div>
+      LAB SCIENCE GAMES
+    </div>
+    <div class="live">● CHAMPIONSHIP</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">LIFE SCIENCE CHAMPIONSHIP</div>
+      <h1>THINK.<br><span>PLAY.</span><br>DISCOVER.</h1>
+      <div class="subtitle">YOUR SCIENCE. YOUR RECORD.</div>
+      <p class="intro">
+        다섯 가지 생명과학 미션에 도전하라.<br>
+        모든 종목을 완주하고 최고의 기록을 세워라.
+      </p>
+    </section>
+
+    <section class="register">
+      <div class="section-label">PARTICIPANT ENTRY</div>
+      <h2>대회 참가하기</h2>
+      <label for="nickname">사용할 닉네임</label>
+      <input id="nickname" maxlength="12"
+        placeholder="닉네임을 입력하세요"
+        autocomplete="off">
+      <button id="startBtn" type="button">
+        참가 등록 기능 준비 중
+      </button>
+      <p class="notice">
+        현재 화면은 개발 중인 미리보기입니다.
+      </p>
+    </section>
+
+    <section class="events">
+      <div class="events-head">
+        <h2>THE 5 EVENTS</h2>
+        <small>01 — 05 / CHALLENGE</small>
+      </div>
+      <div class="event-list">
+        <div class="event">
+          <div class="event-num">EVENT 01</div>
+          <div class="event-name">PROTEIN RUSH</div>
+          <div class="event-desc">아미노산 연결 미션</div>
+        </div>
+        <div class="event">
+          <div class="event-num">EVENT 02</div>
+          <div class="event-name">PIPETTE MASTER</div>
+          <div class="event-desc">정밀한 피펫팅 미션</div>
+        </div>
+        <div class="event">
+          <div class="event-num">EVENT 03</div>
+          <div class="event-name">COLONY COUNT</div>
+          <div class="event-desc">세균 집락 계수 미션</div>
+        </div>
+        <div class="event">
+          <div class="event-num">EVENT 04</div>
+          <div class="event-name">DNA MATCH</div>
+          <div class="event-desc">상보적 염기쌍 찾기</div>
+        </div>
+        <div class="event">
+          <div class="event-num">EVENT 05</div>
+          <div class="event-name">CELL SORTER</div>
+          <div class="event-desc">세포 분류 미션</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    LAB SCIENCE GAMES · LIFE SCIENCE CHAMPIONSHIP
+  </footer>
+</div>
+</body>
+</html>
