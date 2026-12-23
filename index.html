@@ -2154,6 +2154,68 @@ $('viewRankingBtn').addEventListener('click',() => {
     showOnly('home');
   }
 })();
+
+</script>
+
+<!-- SERVICE WORKER AUTO UPDATE -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration =
+        await navigator.serviceWorker.register(
+          './service-worker.js',
+          { updateViaCache: 'none' }
+        );
+
+      // 새 버전 확인
+      await registration.update();
+
+      // 대기 중인 업데이트가 있으면 즉시 활성화
+      if (registration.waiting) {
+        registration.waiting.postMessage({
+          type: 'SKIP_WAITING'
+        });
+      }
+
+      // 새 버전 설치 감지
+      registration.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+
+        if (!newWorker) return;
+
+        newWorker.addEventListener('statechange', () => {
+          if (
+            newWorker.state === 'installed' &&
+            navigator.serviceWorker.controller
+          ) {
+            newWorker.postMessage({
+              type: 'SKIP_WAITING'
+            });
+          }
+        });
+      });
+
+      console.log('LAB SCIENCE GAMES: 업데이트 확인 완료');
+
+    } catch (error) {
+      console.error('서비스 워커 오류:', error);
+    }
+  });
+
+  // 새 서비스 워커 활성화 시 페이지 갱신
+  let refreshing = false;
+
+  navigator.serviceWorker.addEventListener(
+    'controllerchange',
+    () => {
+      if (refreshing) return;
+
+      refreshing = true;
+      window.location.reload();
+    }
+  );
+}
 </script>
 
 </body>
