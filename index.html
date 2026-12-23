@@ -2,138 +2,133 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07131f">
 <title>LAB SCIENCE GAMES</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#07131f;
-  --panel:#102536;
-  --line:#294354;
+:root{
+  --bg:#06111c;
+  --panel:#0d2030;
+  --panel2:#10283a;
+  --line:#254253;
   --mint:#53e0b1;
+  --mint2:#1da982;
   --text:#edf8f5;
-  --muted:#91a8b4;
-  --red:#ff858b;
+  --muted:#8ca5b2;
+  --red:#ff737d;
   --yellow:#ffd477;
+  --blue:#6ebdff;
+  --purple:#b59cff;
 }
 
-* {
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
-body {
+body{
   margin:0;
   min-height:100vh;
   color:var(--text);
-  background:radial-gradient(
-    ellipse at 50% -20%,
-    #16445a,
-    var(--bg) 65%
-  );
+  background:
+    radial-gradient(ellipse at 50% -20%,#16445a 0%,transparent 55%),
+    linear-gradient(160deg,#071522,#050d16);
   font-family:'Noto Sans KR',sans-serif;
 }
 
-button,input {
-  font:inherit;
-}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
 
-button {
-  cursor:pointer;
-}
-
-.wrap {
-  width:min(920px,calc(100% - 28px));
+.wrap{
+  width:min(1000px,calc(100% - 28px));
   margin:auto;
-  padding:24px 0 55px;
+  padding:20px 0 55px;
 }
 
-header {
+header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:38px;
+  gap:10px;
+  margin-bottom:28px;
 }
 
-.brand {
-  font:800 16px Outfit;
-  letter-spacing:2px;
+.brand{
+  font:900 16px Outfit;
+  letter-spacing:1.5px;
 }
 
-.brand span {
-  color:var(--mint);
-}
+.brand span{color:var(--mint)}
 
-.edition {
-  font:10px 'DM Mono';
+.edition{
   color:var(--muted);
+  font:10px 'DM Mono';
+  letter-spacing:1px;
 }
 
-.hero {
+.hero{
   text-align:center;
-  padding:20px 0 34px;
+  padding:35px 0 36px;
 }
 
-.eyebrow {
+.eyebrow{
+  color:var(--mint);
   font:12px 'DM Mono';
   letter-spacing:3px;
-  color:var(--mint);
 }
 
-.hero h1 {
-  font:900 clamp(40px,8vw,76px)/.98 Outfit;
+.hero h1{
+  font:900 clamp(42px,8vw,82px)/.96 Outfit;
+  letter-spacing:-3px;
   margin:18px 0;
-  letter-spacing:-2px;
 }
 
-.hero h1 span {
-  color:var(--mint);
-}
+.hero h1 span{color:var(--mint)}
 
-.hero p {
+.hero p{
   color:var(--muted);
   line-height:1.8;
+  font-size:14px;
 }
 
-.panel {
-  background:linear-gradient(145deg,#122b3d,#0b1d2b);
+.panel{
+  background:linear-gradient(145deg,#10283a,#0a1a28);
   border:1px solid var(--line);
   border-radius:20px;
   padding:24px;
-  box-shadow:0 18px 60px #0003;
+  box-shadow:0 18px 60px #0004;
 }
 
-.register {
+.register{
   max-width:550px;
   margin:auto;
 }
 
-.label {
+.label{
+  color:var(--mint);
   font:11px 'DM Mono';
   letter-spacing:2px;
-  color:var(--mint);
   margin-bottom:12px;
 }
 
-h2 {
+h2{
   font:800 24px Outfit;
   margin:0 0 8px;
 }
 
-.sub {
-  font-size:13px;
+.sub{
   color:var(--muted);
+  font-size:13px;
   line-height:1.7;
 }
 
-.field {
+.field{
   display:flex;
   gap:9px;
   margin-top:20px;
 }
 
-input {
+input{
   min-width:0;
   flex:1;
   background:#071521;
@@ -144,179 +139,171 @@ input {
   outline:none;
 }
 
-input:focus {
-  border-color:var(--mint);
-}
+input:focus{border-color:var(--mint)}
 
-.btn {
+.btn{
   border:0;
   border-radius:11px;
-  padding:14px 19px;
+  padding:13px 18px;
   background:var(--mint);
   color:#062018;
-  font-weight:800;
+  font-weight:900;
+  transition:.15s;
 }
 
-.btn:disabled {
-  opacity:.4;
-  cursor:not-allowed;
-}
+.btn:active{transform:scale(.97)}
 
-.secondary {
+.secondary{
   background:#19384a;
   color:white;
   border:1px solid var(--line);
 }
 
-.error {
+.error{
   font-size:12px;
   color:var(--red);
   min-height:20px;
   margin-top:10px;
 }
 
-.events {
+.hidden{display:none!important}
+
+.events{
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:9px;
   margin-top:28px;
 }
 
-.event {
+.event{
   padding:14px 10px;
   background:#0a1b28;
   border:1px solid var(--line);
   border-radius:13px;
 }
 
-.event small {
-  font:10px 'DM Mono';
+.event small{
   color:var(--mint);
+  font:10px 'DM Mono';
 }
 
-.event strong {
+.event strong{
   display:block;
   font:700 12px Outfit;
   margin:9px 0 4px;
 }
 
-.event span {
+.event span{
   font-size:10px;
   color:var(--muted);
 }
 
-.note {
+.note{
   text-align:center;
   color:var(--muted);
   font-size:11px;
   margin-top:20px;
+  line-height:1.7;
 }
 
-.hidden {
-  display:none!important;
-}
-
-.progress {
-  height:7px;
-  background:#1b3545;
-  border-radius:20px;
-  overflow:hidden;
-  margin:20px 0 8px;
-}
-
-.progress i {
-  display:block;
-  height:100%;
-  width:0;
-  background:var(--mint);
-  transition:.3s;
-}
-
-.progress-caption {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font:10px 'DM Mono';
-}
-
-.dash-top {
+.dash-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:12px;
 }
 
-.player {
+.player{
   font-size:13px;
   color:var(--muted);
 }
 
-.player strong {
+.player strong{
   display:block;
-  font-size:18px;
+  font-size:19px;
   color:white;
 }
 
-.pill {
+.pill{
   background:#143c37;
   color:var(--mint);
-  padding:7px 10px;
+  padding:7px 11px;
   border-radius:30px;
   font:10px 'DM Mono';
 }
 
-.event-list {
+.progress{
+  height:7px;
+  background:#1b3545;
+  border-radius:20px;
+  overflow:hidden;
+  margin:22px 0 8px;
+}
+
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--mint2),var(--mint));
+  transition:.3s;
+}
+
+.progress-caption{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:10px 'DM Mono';
+}
+
+.event-list{
   display:grid;
   gap:8px;
   margin-top:20px;
 }
 
-.event-row {
+.event-row{
   display:flex;
   align-items:center;
   gap:13px;
-  padding:13px;
+  padding:14px;
   background:#091b28;
   border:1px solid var(--line);
   border-radius:12px;
 }
 
-.event-row .num {
-  font:12px 'DM Mono';
+.event-row .num{
   color:var(--mint);
+  font:12px 'DM Mono';
 }
 
-.event-row .meta {
-  flex:1;
-}
+.event-row .meta{flex:1}
 
-.event-row strong {
+.event-row strong{
   display:block;
   font:700 13px Outfit;
 }
 
-.event-row small {
+.event-row small{
   font-size:11px;
   color:var(--muted);
 }
 
-.status {
-  font-size:10px;
+.status{
+  font:10px 'DM Mono';
   color:var(--muted);
 }
 
-.status.done {
-  color:var(--mint);
-}
+.status.done{color:var(--mint)}
+.status.ready{color:var(--yellow)}
 
-.actions {
+.actions{
   display:flex;
   gap:9px;
   flex-wrap:wrap;
   margin-top:20px;
 }
 
-.game-head {
+.game-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -324,246 +311,492 @@ input:focus {
   margin-bottom:20px;
 }
 
-.timer {
-  font:12px 'DM Mono';
+.timer{
   color:var(--yellow);
+  font:14px 'DM Mono';
+  background:#302718;
+  padding:9px 13px;
+  border-radius:9px;
 }
 
-.qcount {
-  font:11px 'DM Mono';
-  color:var(--mint);
-  margin-bottom:12px;
-}
-
-.question {
-  font-size:18px;
-  font-weight:800;
-  line-height:1.6;
+.game-instruction{
+  background:#0a1b28;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
   margin-bottom:18px;
 }
 
-.options {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.game-area{
+  min-height:300px;
 }
 
-.option {
-  padding:15px;
-  text-align:left;
-  min-height:58px;
+.game-section-title{
+  color:var(--mint);
+  font:11px 'DM Mono';
+  letter-spacing:1.5px;
+  margin:18px 0 10px;
+}
+
+.target-sequence{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:14px 0 22px;
+}
+
+.sequence-cell{
+  width:37px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  background:#071521;
+  border-radius:8px;
+  color:var(--mint);
+  font:700 16px 'DM Mono';
+}
+
+.sequence-cell.filled{
+  background:#124238;
+  border-color:var(--mint);
   color:white;
+}
+
+.sequence-cell.active{
+  outline:2px solid var(--yellow);
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+}
+
+.amino-card{
+  border:1px solid var(--line);
+  background:#0a1b28;
+  color:white;
+  border-radius:12px;
+  padding:13px 5px;
+  min-height:72px;
+  text-align:center;
+  transition:.15s;
+}
+
+.amino-card strong{
+  display:block;
+  font:800 22px Outfit;
+  color:var(--mint);
+}
+
+.amino-card small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.amino-card.used{
+  opacity:.25;
+  pointer-events:none;
+}
+
+.amino-card:active{transform:scale(.96)}
+
+.game-toolbar{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:15px;
+}
+
+.small-btn{
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:#0a1b28;
+  border-radius:9px;
+  padding:9px 13px;
+  font-size:12px;
+}
+
+.pipette-round{
   background:#091b28;
   border:1px solid var(--line);
+  padding:15px;
+  border-radius:13px;
+  margin-bottom:10px;
+}
+
+.pipette-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+.pipette-target{
+  color:var(--yellow);
+  font:700 20px 'DM Mono';
+}
+
+.pipette-value{
+  color:var(--mint);
+  font:700 18px 'DM Mono';
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:var(--mint);
+  margin:16px 0 6px;
+  padding:0;
+}
+
+.range-labels{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font:10px 'DM Mono';
+}
+
+.plate{
+  width:min(100%,430px);
+  aspect-ratio:1;
+  margin:15px auto;
+  position:relative;
+  border-radius:50%;
+  background:
+    radial-gradient(circle,#d9e4d4 0%,#b9d2c4 67%,#739a8c 69%,#254d4a 72%,#102a32 74%);
+  border:7px solid #476d70;
+  box-shadow:0 0 35px #53e0b122,inset 0 0 20px #0004;
+  overflow:hidden;
+}
+
+.spot{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  border:2px solid #4f7868;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d2d7b9 65%,#9ba88d);
+  box-shadow:0 1px 4px #203a31;
+  padding:0;
+  min-width:0;
+  min-height:0;
+  transition:.12s;
+}
+
+.spot.selected{
+  outline:3px solid #0e9f76;
+  background:#53e0b1;
+  box-shadow:0 0 12px #1da982;
+}
+
+.spot:active{transform:translate(-50%,-50%) scale(1.3)}
+
+.plate-help{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.dna-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.dna-column{
+  background:#091b28;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px;
+}
+
+.dna-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px;
+  margin-bottom:7px;
+  border-radius:8px;
+  background:#10283a;
+  border:1px solid transparent;
+}
+
+.dna-row.active{
+  border-color:var(--yellow);
+}
+
+.dna-base{
+  font:800 17px 'DM Mono';
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  background:#1c3b4e;
+  color:var(--mint);
+}
+
+.dna-pair{
+  color:var(--yellow);
+  font:12px 'DM Mono';
+}
+
+.dna-card{
+  width:100%;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border:1px solid var(--line);
+  background:#10283a;
+  color:white;
+  border-radius:9px;
+  margin-bottom:7px;
+}
+
+.dna-card strong{
+  font:800 17px 'DM Mono';
+  color:var(--mint);
+}
+
+.dna-card.used{opacity:.25;pointer-events:none}
+
+.sorter-bins{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:18px;
+}
+
+.sort-bin{
+  border:1px dashed #4a7282;
+  background:#0a1b28;
   border-radius:12px;
+  min-height:120px;
+  padding:10px 6px;
+  text-align:center;
+  transition:.15s;
 }
 
-.option.selected {
-  border-color:var(--mint);
-  background:#123a35;
+.sort-bin strong{
+  display:block;
+  color:var(--mint);
+  font-size:12px;
+  margin-bottom:8px;
 }
 
-.game-actions {
+.sort-bin small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.sort-bin.active{
+  border-color:var(--yellow);
+  background:#302718;
+}
+
+.cell-card{
+  border:1px solid var(--line);
+  background:#10283a;
+  border-radius:10px;
+  padding:13px;
+  margin-bottom:8px;
+  font-size:12px;
+  line-height:1.5;
+  cursor:grab;
+  touch-action:pan-y;
+}
+
+.cell-card.selected{
+  border-color:var(--yellow);
+  background:#302718;
+}
+
+.cell-card.assigned{
+  opacity:.4;
+}
+
+.cell-card span{
+  color:var(--mint);
+  font:10px 'DM Mono';
+  display:block;
+  margin-bottom:5px;
+}
+
+.game-actions{
   display:flex;
   justify-content:space-between;
   gap:10px;
   margin-top:22px;
 }
 
-.result {
-  text-align:center;
-}
+.result{text-align:center}
 
-.score {
-  font:900 48px Outfit;
+.score{
+  font:900 52px Outfit;
   color:var(--mint);
   margin:15px;
 }
 
-.finish {
+.score-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:22px 0;
+}
+
+.score-item{
+  background:#091b28;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px 5px;
+}
+
+.score-item strong{
+  display:block;
+  font:700 17px 'DM Mono';
+  color:var(--mint);
+}
+
+.score-item small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.finish{
   text-align:center;
   padding:34px 10px;
 }
 
-.finish h2 {
+.finish h2{
   font:900 32px Outfit;
 }
 
-.big {
-  font:900 54px Outfit;
+.big{
+  font:900 56px Outfit;
   color:var(--mint);
   margin:15px;
 }
 
-footer {
+footer{
   text-align:center;
   color:#617987;
   font:10px 'DM Mono';
   margin-top:32px;
 }
 
-@media(max-width:650px) {
-  .events {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .event:last-child {
-    grid-column:span 2;
-  }
-
-  .field {
-    flex-direction:column;
-  }
-
-  .field button {
-    width:100%;
-  }
-
-  .options {
-    grid-template-columns:1fr;
-  }
-
-  .panel {
-    padding:19px;
-  }
-
-  .dash-top,
-  .game-head {
-    align-items:flex-start;
-    flex-direction:column;
-  }
+@media(max-width:650px){
+  .wrap{width:calc(100% - 20px);padding-top:15px}
+  header{margin-bottom:15px}
+  .edition{font-size:8px}
+  .hero{padding:30px 0}
+  .events{grid-template-columns:repeat(2,1fr)}
+  .event:last-child{grid-column:span 2}
+  .field{flex-direction:column}
+  .field button{width:100%}
+  .panel{padding:17px}
+  .dash-top,.game-head{align-items:flex-start;flex-direction:column}
+  .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dna-layout{gap:7px}
+  .dna-column{padding:7px}
+  .dna-row{padding:6px}
+  .dna-base{width:27px;height:27px}
+  .sorter-bins{grid-template-columns:1fr}
+  .sort-bin{min-height:75px}
+  .score-grid{gap:5px}
+  .score-item strong{font-size:14px}
 }
+
 </style>
 </head>
 
 <body>
-
 <div class="wrap">
 
 <header>
-  <div class="brand">
-    LAB <span>SCIENCE</span> GAMES
-  </div>
-
-  <div class="edition">
-    LIFE SCIENCE CHAMPIONSHIP
-  </div>
+  <div class="brand">LAB <span>SCIENCE</span> GAMES</div>
+  <div class="edition">LIFE SCIENCE CHAMPIONSHIP · V2.0</div>
 </header>
 
 <section id="home">
-
   <div class="hero">
-    <div class="eyebrow">
-      THINK · PLAY · DISCOVER
-    </div>
-
-    <h1>
-      SCIENCE<br>
-      <span>CHAMPIONSHIP</span>
-    </h1>
-
+    <div class="eyebrow">THINK · PLAY · DISCOVER</div>
+    <h1>SCIENCE<br><span>CHAMPIONSHIP</span></h1>
     <p>
       다섯 가지 생명과학 미션에 도전하고<br>
-      최종 점수를 기록하세요.
+      당신의 실력을 증명하세요.
     </p>
   </div>
 
   <div class="panel register">
-
-    <div class="label">
-      01 / PARTICIPANT
-    </div>
-
+    <div class="label">01 / PARTICIPANT</div>
     <h2>참가 등록</h2>
-
-    <div class="sub">
-      닉네임을 입력하면 참가번호가 발급됩니다.
-    </div>
+    <div class="sub">닉네임을 입력하면 참가번호가 발급됩니다.</div>
 
     <form id="registerForm">
-
       <div class="field">
-        <input
-          id="nickname"
-          maxlength="12"
-          placeholder="닉네임 (2~12자)"
-        >
-
-        <button
-          class="btn"
-          id="registerBtn"
-        >
-          참가하기 ↗
-        </button>
+        <input id="nickname" maxlength="12" placeholder="닉네임 (2~12자)">
+        <button class="btn" id="registerBtn">참가하기 ↗</button>
       </div>
-
     </form>
 
     <div class="error" id="registerError"></div>
-
   </div>
 
   <div class="events">
-
     <div class="event">
       <small>01 / 05</small>
       <strong>PROTEIN RUSH</strong>
-      <span>아미노산</span>
+      <span>아미노산 연결</span>
     </div>
-
     <div class="event">
       <small>02 / 05</small>
       <strong>PIPETTE MASTER</strong>
-      <span>마이크로피펫</span>
+      <span>정밀 부피 조절</span>
     </div>
-
     <div class="event">
       <small>03 / 05</small>
       <strong>COLONY COUNT</strong>
-      <span>미생물 집락</span>
+      <span>집락 계수</span>
     </div>
-
     <div class="event">
       <small>04 / 05</small>
       <strong>DNA MATCH</strong>
-      <span>염기쌍</span>
+      <span>염기쌍 연결</span>
     </div>
-
     <div class="event">
       <small>05 / 05</small>
       <strong>CELL SORTER</strong>
       <span>세포 분류</span>
     </div>
-
   </div>
 
   <div class="note">
     각 종목 1회 도전 · 종목별 최대 1,000점 · 완주자만 공식 랭킹 반영
   </div>
-
 </section>
 
 <section id="dashboard" class="panel hidden">
-
   <div class="dash-top">
-
     <div class="player">
       WELCOME
-
       <strong id="playerName"></strong>
-
       <div class="sub" id="participantCode"></div>
     </div>
-
-    <span class="pill" id="playerStatus">
-      REGISTERED
-    </span>
-
+    <span class="pill" id="playerStatus">REGISTERED</span>
   </div>
 
-  <div class="progress">
-    <i id="progressBar"></i>
-  </div>
+  <div class="progress"><i id="progressBar"></i></div>
 
   <div class="progress-caption">
     <span>CHAMPIONSHIP PROGRESS</span>
@@ -573,110 +806,72 @@ footer {
   <div class="event-list" id="eventList"></div>
 
   <div class="actions">
-
-    <button class="btn" id="startBtn">
-      종목 시작하기 ↗
-    </button>
-
-    <button class="btn secondary" id="refreshBtn">
-      진행 상황 새로고침
-    </button>
-
+    <button class="btn" id="startBtn">종목 시작하기 ↗</button>
+    <button class="btn secondary" id="refreshBtn">진행 상황 새로고침</button>
   </div>
 
   <div class="error" id="dashboardError"></div>
-
 </section>
 
 <section id="gamePanel" class="panel hidden">
-
   <div class="game-head">
-
     <div>
       <div class="label" id="gameIndex"></div>
       <h2 id="gameTitle"></h2>
     </div>
-
-    <div class="timer" id="timer">
-      03:00
-    </div>
-
+    <div class="timer" id="timer">03:00</div>
   </div>
 
-  <div class="progress">
-    <i id="questionProgress"></i>
-  </div>
-
-  <div id="questionArea"></div>
+  <div class="progress"><i id="gameProgress"></i></div>
+  <div class="game-instruction" id="gameInstruction"></div>
+  <div class="game-area" id="gameArea"></div>
 
   <div class="game-actions">
-
-    <button class="btn secondary" id="backBtn">
-      나가기
-    </button>
-
-    <button class="btn" id="nextQuestionBtn">
-      다음 문제 →
-    </button>
-
+    <button class="btn secondary" id="backBtn">나가기</button>
+    <button class="btn" id="submitBtn">결과 제출 ↗</button>
   </div>
 
   <div class="error" id="gameError"></div>
-
 </section>
 
 <section id="resultPanel" class="panel result hidden">
-
-  <div class="label">
-    EVENT RESULT
-  </div>
-
+  <div class="label">EVENT RESULT</div>
   <h2 id="resultTitle"></h2>
-
   <div class="score" id="resultScore"></div>
-
   <div class="sub" id="resultDetail"></div>
 
-  <button
-    class="btn"
-    id="continueBtn"
-    style="margin-top:22px"
-  >
-    다음 단계로 →
-  </button>
+  <div class="score-grid">
+    <div class="score-item">
+      <strong id="accuracyPoints">0</strong>
+      <small>정확도 점수</small>
+    </div>
+    <div class="score-item">
+      <strong id="speedPoints">0</strong>
+      <small>속도 점수</small>
+    </div>
+    <div class="score-item">
+      <strong id="comboPoints">0</strong>
+      <small>콤보 점수</small>
+    </div>
+  </div>
 
+  <button class="btn" id="continueBtn">다음 단계로 →</button>
 </section>
 
 <section id="finishPanel" class="panel finish hidden">
-
-  <div class="label">
-    CHAMPIONSHIP COMPLETED
-  </div>
-
+  <div class="label">CHAMPIONSHIP COMPLETED</div>
   <h2>MISSION COMPLETE</h2>
-
-  <div class="big" id="finalScore">
-    0
-  </div>
-
+  <div class="big" id="finalScore">0</div>
   <div class="sub">
     총점 / 5,000점<br>
-    대회 완주를 축하합니다.
+    다섯 가지 미션을 모두 완주했습니다.
   </div>
-
-  <button
-    class="btn"
-    id="viewRankingBtn"
-    style="margin-top:22px"
-  >
+  <button class="btn" id="viewRankingBtn" style="margin-top:22px">
     공식 랭킹 보기 ↗
   </button>
-
 </section>
 
-<footer>
-  LAB SCIENCE GAMES · PLAY FAIR, THINK DEEP
-</footer>
+<footer>LAB SCIENCE GAMES · PLAY FAIR, THINK DEEP</footer>
 
 </div>
 
@@ -685,9 +880,9 @@ const API_URL =
   'https://script.google.com/macros/s/AKfycbxi6u3CqxRu3fwkWZngW-F3vIfMSbYBhFHqrQRMbpVe-c4qy-eSr6JzBXUYEiNHzy6y/exec';
 
 const EVENTS = [
-  ['PROTEIN RUSH','아미노산'],
-  ['PIPETTE MASTER','마이크로피펫'],
-  ['COLONY COUNT','미생물 집락'],
+  ['PROTEIN RUSH','아미노산 연결'],
+  ['PIPETTE MASTER','정밀 부피 조절'],
+  ['COLONY COUNT','집락 계수'],
   ['DNA MATCH','상보적 염기쌍'],
   ['CELL SORTER','세포 분류']
 ];
@@ -705,72 +900,70 @@ const $ = id => document.getElementById(id);
 let participant = null;
 let progress = null;
 let challenge = null;
-let answers = [];
-let questionIndex = 0;
+let gameData = null;
 let timerId = null;
 let secondsLeft = 180;
-let lastResult = null;
+let gameStarted = false;
+let submitting = false;
 
-/* ───────── API ───────── */
+let proteinSelected = [];
+let pipetteValues = [];
+let colonySelected = new Set();
+let dnaSelected = [];
+let dnaActiveRow = 0;
+let cellAssignments = {};
+let selectedCell = null;
+
+/* =====================================================
+   API
+===================================================== */
 
 function api(params) {
-  return new Promise((resolve, reject) => {
-
-    let script = document.createElement('script');
+  return new Promise((resolve,reject) => {
+    const script = document.createElement('script');
     let done = false;
 
     const cleanup = () => {
-      if (script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
-
+      if (script.parentNode) script.parentNode.removeChild(script);
       clearTimeout(timeout);
       window.__lsgCallback = undefined;
     };
 
     const timeout = setTimeout(() => {
       if (done) return;
-
       done = true;
       cleanup();
-
-      reject(
-        new Error('서버 응답 시간이 초과되었습니다.')
-      );
-    }, 18000);
+      reject(new Error('서버 응답 시간이 초과되었습니다.'));
+    },18000);
 
     window.__lsgCallback = data => {
       if (done) return;
-
       done = true;
       cleanup();
-
       resolve(data);
     };
 
     script.onerror = () => {
       if (done) return;
-
       done = true;
       cleanup();
-
-      reject(
-        new Error('서버에 연결하지 못했습니다.')
-      );
+      reject(new Error('서버에 연결하지 못했습니다.'));
     };
 
     script.src = API_URL + '?' +
       new URLSearchParams({
         ...params,
-        callback: '__lsgCallback',
-        _: Date.now()
+        callback:'__lsgCallback',
+        _:Date.now()
       }).toString();
 
     document.head.appendChild(script);
   });
 }
 
-/* ───────── SCREEN ───────── */
+/* =====================================================
+   SCREEN
+===================================================== */
 
 function showOnly(id) {
   [
@@ -780,30 +973,26 @@ function showOnly(id) {
     'resultPanel',
     'finishPanel'
   ].forEach(name => {
-    $(name).classList.toggle('hidden', name !== id);
+    $(name).classList.toggle('hidden',name !== id);
   });
 }
 
-function setError(id, message) {
+function setError(id,message) {
   $(id).textContent = message || '';
 }
 
-/* ───────── SESSION ───────── */
+/* =====================================================
+   SESSION
+===================================================== */
 
 function saveSession() {
   if (!participant) return;
-
-  localStorage.setItem(
-    'lsg_participant',
-    JSON.stringify(participant)
-  );
+  localStorage.setItem('lsg_participant',JSON.stringify(participant));
 }
 
 function loadSession() {
   try {
-    return JSON.parse(
-      localStorage.getItem('lsg_participant') || 'null'
-    );
+    return JSON.parse(localStorage.getItem('lsg_participant') || 'null');
   } catch (_) {
     return null;
   }
@@ -811,71 +1000,55 @@ function loadSession() {
 
 async function register(nickname) {
   const data = await api({
-    action: 'register',
-    nickname: nickname
+    action:'register',
+    nickname:nickname
   });
 
-  if (!data.success) {
-    throw new Error(data.message);
-  }
+  if (!data.success) throw new Error(data.message);
 
   participant = data.participant;
 
   if (!participant.sessionToken) {
-    throw new Error(
-      '서버에서 참가 인증 정보를 받지 못했습니다.'
-    );
+    throw new Error('참가 인증 정보를 받지 못했습니다.');
   }
 
   saveSession();
-
   await refreshProgress();
-
   showDashboard();
 }
 
 async function refreshProgress() {
   if (!participant || !participant.participantId) {
-    throw new Error('참가 정보가 없습니다. 다시 등록해 주세요.');
+    throw new Error('참가 정보가 없습니다.');
   }
 
   if (!participant.sessionToken) {
-    throw new Error(
-      '참가 인증 정보가 없습니다. 다시 등록해 주세요.'
-    );
+    throw new Error('참가 인증 정보가 없습니다.');
   }
 
-  const previousSessionToken = participant.sessionToken;
+  const previousToken = participant.sessionToken;
 
   const data = await api({
-    action: 'resume',
-    participantId: participant.participantId,
-    sessionToken: previousSessionToken
+    action:'resume',
+    participantId:participant.participantId,
+    sessionToken:previousToken
   });
 
-  if (!data.success) {
-    throw new Error(data.message);
-  }
-
-  /*
-   * 중요:
-   * 서버에서 참가 정보를 다시 받아올 때
-   * sessionToken이 누락되더라도 기존 토큰을 보존한다.
-   */
+  if (!data.success) throw new Error(data.message);
 
   participant = {
     ...participant,
     ...data.participant,
-    sessionToken:
-      data.participant.sessionToken || previousSessionToken
+    sessionToken:data.participant.sessionToken || previousToken
   };
 
   progress = data.progress;
-
   saveSession();
 }
 
-/* ───────── DASHBOARD ───────── */
+/* =====================================================
+   DASHBOARD
+===================================================== */
 
 function showDashboard() {
   const count = progress.completedCount;
@@ -883,377 +1056,687 @@ function showDashboard() {
   showOnly('dashboard');
 
   $('playerName').textContent = participant.nickname;
-
-  $('participantCode').textContent =
-    'ID · ' + participant.participantId;
-
+  $('participantCode').textContent = 'ID · ' + participant.participantId;
   $('playerStatus').textContent = participant.status;
 
-  $('progressBar').style.width =
-    (count / 5 * 100) + '%';
+  $('progressBar').style.width = (count / 5 * 100) + '%';
+  $('progressText').textContent = count + ' / 5';
 
-  $('progressText').textContent =
-    count + ' / 5';
-
-  $('eventList').innerHTML = EVENTS.map((event, i) => {
-
+  $('eventList').innerHTML = EVENTS.map((event,i) => {
     const done = !!progress.completed[EVENT_IDS[i]];
-
-    const ready =
-      i === progress.nextEventIndex && !done;
+    const ready = i === progress.nextEventIndex && !done;
 
     return `
       <div class="event-row">
-
-        <div class="num">
-          0${i + 1}
-        </div>
-
+        <div class="num">0${i+1}</div>
         <div class="meta">
           <strong>${event[0]}</strong>
           <small>${event[1]}</small>
         </div>
-
-        <div class="status ${done ? 'done' : ''}">
-          ${
-            done
-              ? '✓ COMPLETE'
-              : ready
-                ? '● READY'
-                : 'LOCKED'
-          }
+        <div class="status ${done?'done':ready?'ready':''}">
+          ${done?'✓ COMPLETE':ready?'● READY':'LOCKED'}
         </div>
-
       </div>
     `;
-
   }).join('');
 
   $('startBtn').disabled = count >= 5;
-
-  $('startBtn').textContent =
-    count >= 5
-      ? '완주 완료'
-      : '종목 시작하기 ↗';
+  $('startBtn').textContent = count >= 5
+    ? '완주 완료'
+    : '종목 시작하기 ↗';
 
   if (count >= 5) {
     $('finalScore').textContent =
       Number(participant.totalScore).toLocaleString();
-
     showOnly('finishPanel');
   }
 }
 
-/* ───────── START EVENT ───────── */
+/* =====================================================
+   START GAME
+===================================================== */
 
 async function startCurrentEvent() {
-  setError('dashboardError', '');
+  setError('dashboardError','');
 
   const data = await api({
-    action: 'startEvent',
-    participantId: participant.participantId,
-    sessionToken: participant.sessionToken,
-    eventIndex: progress.nextEventIndex
+    action:'startEvent',
+    participantId:participant.participantId,
+    sessionToken:participant.sessionToken,
+    eventIndex:progress.nextEventIndex
   });
 
-  if (!data.success) {
-    throw new Error(data.message);
-  }
+  if (!data.success) throw new Error(data.message);
 
   challenge = data.challenge;
+  gameData = challenge.game;
 
-  answers = new Array(
-    challenge.questions.length
-  ).fill(null);
-
-  questionIndex = 0;
-
-  secondsLeft =
-    challenge.timeLimitSeconds || 180;
+  resetGameState();
 
   $('gameIndex').textContent =
-    `EVENT 0${progress.nextEventIndex + 1} / 05`;
+    `EVENT 0${progress.nextEventIndex+1} / 05`;
 
-  $('gameTitle').textContent =
-    challenge.eventName;
+  $('gameTitle').textContent = challenge.eventName;
+  $('gameInstruction').textContent = gameData.instruction;
 
-  renderQuestion();
-  startTimer();
-
+  renderGame();
   showOnly('gamePanel');
+
+  secondsLeft = challenge.timeLimitSeconds || 180;
+  startTimer();
 }
 
-/* ───────── TIMER ───────── */
+function resetGameState() {
+  proteinSelected = [];
+  pipetteValues = gameData.rounds
+    ? gameData.rounds.map(() => 0)
+    : [];
+
+  colonySelected = new Set();
+
+  dnaSelected = gameData.source
+    ? new Array(gameData.source.length).fill(null)
+    : [];
+
+  dnaActiveRow = 0;
+  cellAssignments = {};
+  selectedCell = null;
+
+  submitting = false;
+  $('submitBtn').disabled = false;
+  $('submitBtn').textContent = '결과 제출 ↗';
+  setError('gameError','');
+}
+
+/* =====================================================
+   TIMER
+===================================================== */
 
 function startTimer() {
   clearInterval(timerId);
-
   updateTimer();
 
   timerId = setInterval(() => {
-
     secondsLeft--;
-
     updateTimer();
+
+    $('gameProgress').style.width =
+      ((180-secondsLeft)/180*100)+'%';
 
     if (secondsLeft <= 0) {
       clearInterval(timerId);
-
-      submitEvent().catch(error => {
-        setError('gameError', error.message);
+      submitGame().catch(error => {
+        setError('gameError',error.message);
       });
     }
-
-  }, 1000);
+  },1000);
 }
 
 function updateTimer() {
-  const m = Math.floor(secondsLeft / 60);
-  const s = secondsLeft % 60;
+  const m = Math.floor(secondsLeft/60);
+  const s = secondsLeft%60;
 
   $('timer').textContent =
-    String(m).padStart(2, '0') +
-    ':' +
-    String(s).padStart(2, '0');
+    String(m).padStart(2,'0')+':' +
+    String(s).padStart(2,'0');
 }
 
-/* ───────── QUESTIONS ───────── */
+/* =====================================================
+   GAME RENDERER
+===================================================== */
 
-function renderQuestion() {
-  const q = challenge.questions[questionIndex];
+function renderGame() {
+  switch (gameData.type) {
+    case 'PROTEIN_RUSH':
+      renderProtein();
+      break;
 
-  $('questionProgress').style.width =
-    (questionIndex / challenge.questions.length * 100) + '%';
+    case 'PIPETTE_MASTER':
+      renderPipette();
+      break;
 
-  $('questionArea').innerHTML = `
-    <div class="qcount">
-      QUESTION 0${questionIndex + 1} / 0${challenge.questions.length}
+    case 'COLONY_COUNT':
+      renderColony();
+      break;
+
+    case 'DNA_MATCH':
+      renderDna();
+      break;
+
+    case 'CELL_SORTER':
+      renderCell();
+      break;
+
+    default:
+      throw new Error('게임 유형을 확인할 수 없습니다.');
+  }
+}
+
+/* =====================================================
+   1. PROTEIN RUSH
+===================================================== */
+
+function renderProtein() {
+  const target = gameData.targetCodes || [];
+  const cards = gameData.cards;
+
+  $('gameArea').innerHTML = `
+    <div class="game-section-title">TARGET AMINO ACID SEQUENCE</div>
+
+    <div class="target-sequence">
+      ${target.map(code => `
+        <div class="sequence-cell">${code}</div>
+      `).join('')}
     </div>
 
-    <div class="question">
-      ${q.prompt}
+    <div class="game-section-title">
+      YOUR PROTEIN CHAIN · ${proteinSelected.length}/${target.length}
     </div>
 
-    <div class="options">
+    <div class="target-sequence">
+      ${target.map((_,i) => `
+        <div class="sequence-cell ${proteinSelected[i]?'filled':''}">
+          ${
+            proteinSelected[i]
+              ? cards.find(c=>c.id===proteinSelected[i])?.code || '?'
+              : '·'
+          }
+        </div>
+      `).join('')}
+    </div>
 
-      ${q.options.map((option, i) => `
+    <div class="game-section-title">AMINO ACID STORAGE</div>
+
+    <div class="card-grid">
+      ${cards.map(card => `
         <button
-          class="option ${
-            answers[questionIndex] === i ? 'selected' : ''
-          }"
-          data-option="${i}"
+          class="amino-card ${proteinSelected.includes(card.id)?'used':''}"
+          data-amino="${card.id}"
         >
-          <span style="color:var(--mint);margin-right:10px">
-            ${String.fromCharCode(65 + i)}
-          </span>
-
-          ${option}
+          <strong>${card.code}</strong>
+          <small>${card.name}</small>
         </button>
       `).join('')}
+    </div>
 
+    <div class="game-toolbar">
+      <button class="small-btn" id="proteinUndo">↶ 마지막 카드 취소</button>
+      <button class="small-btn" id="proteinReset">초기화</button>
     </div>
   `;
 
-  $('questionArea')
-    .querySelectorAll('[data-option]')
-    .forEach(button => {
+  document.querySelectorAll('[data-amino]').forEach(button => {
+    button.addEventListener('click',() => {
+      if (proteinSelected.length >= target.length) return;
 
-      button.addEventListener('click', () => {
+      const id = button.dataset.amino;
+      if (proteinSelected.includes(id)) return;
 
-        answers[questionIndex] =
-          Number(button.dataset.option);
-
-        renderQuestion();
-      });
-
+      proteinSelected.push(id);
+      renderProtein();
     });
+  });
 
-  $('nextQuestionBtn').textContent =
-    questionIndex === challenge.questions.length - 1
-      ? '제출하고 점수 확인 ↗'
-      : '다음 문제 →';
+  $('proteinUndo').addEventListener('click',() => {
+    proteinSelected.pop();
+    renderProtein();
+  });
+
+  $('proteinReset').addEventListener('click',() => {
+    proteinSelected = [];
+    renderProtein();
+  });
 }
 
-/* ───────── SUBMIT ───────── */
+/* =====================================================
+   2. PIPETTE MASTER
+===================================================== */
 
-async function submitEvent() {
+function renderPipette() {
+  $('gameArea').innerHTML = `
+    <div class="game-section-title">PRECISION VOLUME CONTROL</div>
+
+    ${gameData.rounds.map((round,i) => `
+      <div class="pipette-round">
+        <div class="pipette-top">
+          <div>
+            <div class="sub">ROUND 0${i+1}</div>
+            <div class="pipette-target">${round.target} μL</div>
+          </div>
+
+          <div style="text-align:right">
+            <div class="sub">YOUR SETTING</div>
+            <div class="pipette-value" id="pipetteValue${i}">
+              ${pipetteValues[i].toFixed(1)} μL
+            </div>
+          </div>
+        </div>
+
+        <input
+          type="range"
+          min="${round.min}"
+          max="${round.max}"
+          step="${round.step}"
+          value="${pipetteValues[i]}"
+          data-pipette="${i}"
+        >
+
+        <div class="range-labels">
+          <span>0 μL</span>
+          <span>100 μL</span>
+          <span>200 μL</span>
+        </div>
+      </div>
+    `).join('')}
+  `;
+
+  document.querySelectorAll('[data-pipette]').forEach(input => {
+    input.addEventListener('input',() => {
+      const i = Number(input.dataset.pipette);
+      pipetteValues[i] = Number(input.value);
+
+      $('pipetteValue'+i).textContent =
+        pipetteValues[i].toFixed(1)+' μL';
+    });
+  });
+}
+
+/* =====================================================
+   3. COLONY COUNT
+===================================================== */
+
+function renderColony() {
+  $('gameArea').innerHTML = `
+    <div class="game-section-title">PETRI DISH / SPECIMEN A</div>
+
+    <div class="plate" id="plate">
+      ${gameData.points.map(point => `
+        <button
+          class="spot ${colonySelected.has(point.id)?'selected':''}"
+          data-spot="${point.id}"
+          style="
+            left:${point.x}%;
+            top:${point.y}%;
+            width:${point.size}px;
+            height:${point.size}px;
+          "
+          aria-label="집락 후보"
+        ></button>
+      `).join('')}
+    </div>
+
+    <div class="plate-help">
+      집락으로 판단되는 점을 모두 선택하세요.<br>
+      선택한 점은 민트색으로 표시됩니다.
+    </div>
+
+    <div class="game-toolbar">
+      <button class="small-btn" id="colonyClear">선택 초기화</button>
+      <span class="small-btn" id="colonyCount">
+        선택 ${colonySelected.size}개
+      </span>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-spot]').forEach(button => {
+    button.addEventListener('click',() => {
+      const id = button.dataset.spot;
+
+      if (colonySelected.has(id)) {
+        colonySelected.delete(id);
+      } else {
+        colonySelected.add(id);
+      }
+
+      renderColony();
+    });
+  });
+
+  $('colonyClear').addEventListener('click',() => {
+    colonySelected.clear();
+    renderColony();
+  });
+}
+
+/* =====================================================
+   4. DNA MATCH
+===================================================== */
+
+function renderDna() {
+  const source = gameData.source;
+  const cards = gameData.cards;
+
+  $('gameArea').innerHTML = `
+    <div class="game-section-title">COMPLEMENTARY BASE PAIRING</div>
+
+    <div class="dna-layout">
+      <div class="dna-column">
+        <div class="game-section-title">DNA STRAND</div>
+
+        ${source.map((base,i) => `
+          <div
+            class="dna-row ${dnaActiveRow===i?'active':''}"
+            data-dna-row="${i}"
+          >
+            <span class="dna-base">${base}</span>
+            <span class="dna-pair">
+              ${dnaSelected[i]
+                ? cards.find(c=>c.id===dnaSelected[i])?.base || '?'
+                : '?'}
+            </span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="dna-column">
+        <div class="game-section-title">BASE CARDS</div>
+
+        ${cards.map(card => `
+          <button
+            class="dna-card ${dnaSelected.includes(card.id)?'used':''}"
+            data-dna-card="${card.id}"
+          >
+            <span>BASE CARD</span>
+            <strong>${card.base}</strong>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="plate-help" style="margin-top:15px">
+      먼저 왼쪽 염기 위치를 선택한 뒤<br>
+      오른쪽에서 짝이 되는 염기 카드를 선택하세요.
+    </div>
+  `;
+
+  document.querySelectorAll('[data-dna-row]').forEach(row => {
+    row.addEventListener('click',() => {
+      dnaActiveRow = Number(row.dataset.dnaRow);
+      renderDna();
+    });
+  });
+
+  document.querySelectorAll('[data-dna-card]').forEach(button => {
+    button.addEventListener('click',() => {
+      const id = button.dataset.dnaCard;
+
+      if (dnaSelected.includes(id)) return;
+
+      dnaSelected[dnaActiveRow] = id;
+
+      const next = dnaSelected.findIndex(v=>!v);
+      if (next >= 0) dnaActiveRow = next;
+
+      renderDna();
+    });
+  });
+}
+
+/* =====================================================
+   5. CELL SORTER
+===================================================== */
+
+function renderCell() {
+  const unassigned = gameData.items.filter(
+    item => !cellAssignments[item.id]
+  );
+
+  $('gameArea').innerHTML = `
+    <div class="game-section-title">
+      CELL SPECIMENS · ${Object.keys(cellAssignments).length}/${gameData.items.length}
+    </div>
+
+    <div id="cellCards">
+      ${unassigned.map(item => `
+        <div
+          class="cell-card ${selectedCell===item.id?'selected':''}"
+          draggable="true"
+          data-cell="${item.id}"
+        >
+          <span>SPECIMEN / ${item.id}</span>
+          ${item.label}
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="game-section-title">CLASSIFICATION ZONES</div>
+
+    <div class="sorter-bins">
+      ${gameData.bins.map(bin => `
+        <button class="sort-bin" data-bin="${bin.id}">
+          <strong>${bin.label}</strong>
+          <small>
+            ${gameData.items.filter(
+              item=>cellAssignments[item.id]===bin.id
+            ).length}개 분류됨
+          </small>
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="plate-help" style="margin-top:13px">
+      카드를 선택한 다음 분류 구역을 누르세요.<br>
+      PC에서는 카드를 끌어서 구역에 놓을 수도 있습니다.
+    </div>
+
+    <div class="game-toolbar">
+      <button class="small-btn" id="cellUndo">마지막 분류 취소</button>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-cell]').forEach(card => {
+    card.addEventListener('click',() => {
+      selectedCell = card.dataset.cell;
+      renderCell();
+    });
+
+    card.addEventListener('dragstart',event => {
+      event.dataTransfer.setData('text/plain',card.dataset.cell);
+    });
+  });
+
+  document.querySelectorAll('[data-bin]').forEach(bin => {
+    bin.addEventListener('click',() => {
+      if (!selectedCell) return;
+
+      cellAssignments[selectedCell] = bin.dataset.bin;
+      selectedCell = null;
+      renderCell();
+    });
+
+    bin.addEventListener('dragover',event => {
+      event.preventDefault();
+      bin.classList.add('active');
+    });
+
+    bin.addEventListener('dragleave',() => {
+      bin.classList.remove('active');
+    });
+
+    bin.addEventListener('drop',event => {
+      event.preventDefault();
+
+      const id = event.dataTransfer.getData('text/plain');
+      if (!id) return;
+
+      cellAssignments[id] = bin.dataset.bin;
+      selectedCell = null;
+      renderCell();
+    });
+  });
+
+  $('cellUndo').addEventListener('click',() => {
+    const keys = Object.keys(cellAssignments);
+    if (!keys.length) return;
+
+    delete cellAssignments[keys[keys.length-1]];
+    renderCell();
+  });
+}
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+function getGameActions() {
+  switch (gameData.type) {
+    case 'PROTEIN_RUSH':
+      return {
+        selected:proteinSelected
+      };
+
+    case 'PIPETTE_MASTER':
+      return {
+        values:pipetteValues
+      };
+
+    case 'COLONY_COUNT':
+      return {
+        selected:Array.from(colonySelected)
+      };
+
+    case 'DNA_MATCH':
+      return {
+        selected:dnaSelected
+      };
+
+    case 'CELL_SORTER':
+      return {
+        assignments:cellAssignments
+      };
+
+    default:
+      return {};
+  }
+}
+
+async function submitGame() {
+  if (submitting) return;
+
+  submitting = true;
   clearInterval(timerId);
 
-  $('nextQuestionBtn').disabled = true;
+  $('submitBtn').disabled = true;
+  $('submitBtn').textContent = '점수 계산 중...';
 
-  setError(
-    'gameError',
-    '점수를 확인하고 있어요...'
-  );
+  setError('gameError','서버에서 결과를 확인하고 있습니다.');
 
   try {
     const data = await api({
-      action: 'completeEvent',
-      participantId: participant.participantId,
-      sessionToken: participant.sessionToken,
-      challengeId: challenge.challengeId,
-      answers: JSON.stringify(answers)
+      action:'completeEvent',
+      participantId:participant.participantId,
+      sessionToken:participant.sessionToken,
+      challengeId:challenge.challengeId,
+      actions:JSON.stringify(getGameActions())
     });
 
-    if (!data.success) {
-      throw new Error(data.message);
-    }
+    if (!data.success) throw new Error(data.message);
 
-    lastResult = data.result;
+    const result = data.result;
 
     await refreshProgress();
+    showResult(result);
 
-    $('resultTitle').textContent =
-      lastResult.eventName;
-
-    $('resultScore').textContent =
-      lastResult.score.toLocaleString() + ' PTS';
-
-    $('resultDetail').textContent =
-      `정답 ${lastResult.correct} / ${lastResult.totalQuestions} · 누적 ${lastResult.totalScore.toLocaleString()}점`;
-
-    $('continueBtn').textContent =
-      lastResult.finished
-        ? '최종 결과 확인'
-        : '다음 종목으로 →';
-
-    showOnly('resultPanel');
-
-  } finally {
-    $('nextQuestionBtn').disabled = false;
+  } catch (error) {
+    submitting = false;
+    $('submitBtn').disabled = false;
+    $('submitBtn').textContent = '다시 제출 ↗';
+    setError('gameError',error.message);
   }
 }
 
-/* ───────── EVENT LISTENERS ───────── */
+function showResult(result) {
+  $('resultTitle').textContent = result.eventName;
 
-$('registerForm').addEventListener(
-  'submit',
-  async e => {
+  $('resultScore').textContent =
+    Number(result.score).toLocaleString()+' PTS';
 
-    e.preventDefault();
+  $('resultDetail').textContent =
+    `정확도 ${result.accuracy}% · 연속 성공 ${result.combo}회 · `+
+    `${(result.elapsedMs/1000).toFixed(1)}초`;
 
-    setError('registerError', '');
+  $('accuracyPoints').textContent =
+    result.accuracyPoints;
 
-    $('registerBtn').disabled = true;
+  $('speedPoints').textContent =
+    result.speedPoints;
 
-    try {
-      await register(
-        $('nickname').value.trim()
-      );
+  $('comboPoints').textContent =
+    result.comboPoints;
 
-    } catch (err) {
-      setError('registerError', err.message);
+  $('continueBtn').textContent =
+    result.finished ? '최종 결과 확인' : '다음 종목으로 →';
 
-    } finally {
-      $('registerBtn').disabled = false;
-    }
+  showOnly('resultPanel');
+}
 
+/* =====================================================
+   EVENT LISTENERS
+===================================================== */
+
+$('registerForm').addEventListener('submit',async event => {
+  event.preventDefault();
+
+  setError('registerError','');
+  $('registerBtn').disabled = true;
+
+  try {
+    await register($('nickname').value.trim());
+  } catch (error) {
+    setError('registerError',error.message);
+  } finally {
+    $('registerBtn').disabled = false;
   }
-);
+});
 
-$('startBtn').addEventListener(
-  'click',
-  async () => {
+$('startBtn').addEventListener('click',async () => {
+  $('startBtn').disabled = true;
 
-    $('startBtn').disabled = true;
-
-    try {
-      await startCurrentEvent();
-
-    } catch (err) {
-      setError('dashboardError', err.message);
-
-    } finally {
-      $('startBtn').disabled = false;
-    }
-
+  try {
+    await startCurrentEvent();
+  } catch (error) {
+    setError('dashboardError',error.message);
+  } finally {
+    $('startBtn').disabled = false;
   }
-);
+});
 
-$('refreshBtn').addEventListener(
-  'click',
-  async () => {
-
-    try {
-      await refreshProgress();
-      showDashboard();
-
-    } catch (err) {
-      setError('dashboardError', err.message);
-    }
-
-  }
-);
-
-$('nextQuestionBtn').addEventListener(
-  'click',
-  async () => {
-
-    setError('gameError', '');
-
-    if (answers[questionIndex] === null) {
-      setError(
-        'gameError',
-        '답을 하나 선택해 주세요.'
-      );
-
-      return;
-    }
-
-    if (
-      questionIndex < challenge.questions.length - 1
-    ) {
-      questionIndex++;
-      renderQuestion();
-
-    } else {
-      try {
-        await submitEvent();
-
-      } catch (err) {
-        setError('gameError', err.message);
-      }
-    }
-
-  }
-);
-
-$('backBtn').addEventListener(
-  'click',
-  async () => {
-
-    clearInterval(timerId);
-
-    try {
-      await refreshProgress();
-      showDashboard();
-
-    } catch (err) {
-      setError('dashboardError', err.message);
-      showOnly('dashboard');
-    }
-
-  }
-);
-
-$('continueBtn').addEventListener(
-  'click',
-  () => {
+$('refreshBtn').addEventListener('click',async () => {
+  try {
+    await refreshProgress();
     showDashboard();
+  } catch (error) {
+    setError('dashboardError',error.message);
   }
-);
+});
 
-$('viewRankingBtn').addEventListener(
-  'click',
-  () => {
-    window.open('ranking.html', '_blank');
+$('submitBtn').addEventListener('click',submitGame);
+
+$('backBtn').addEventListener('click',async () => {
+  clearInterval(timerId);
+
+  try {
+    await refreshProgress();
+    showDashboard();
+  } catch (error) {
+    setError('dashboardError',error.message);
+    showOnly('dashboard');
   }
-);
+});
 
-/* ───────── RESTORE SESSION ───────── */
+$('continueBtn').addEventListener('click',() => {
+  showDashboard();
+});
+
+$('viewRankingBtn').addEventListener('click',() => {
+  window.open('ranking.html','_blank');
+});
+
+/* =====================================================
+   RESTORE SESSION
+===================================================== */
 
 (async function restoreSession() {
-
   const saved = loadSession();
 
   if (
@@ -1261,28 +1744,23 @@ $('viewRankingBtn').addEventListener(
     saved.participantId &&
     saved.sessionToken
   ) {
-
     participant = saved;
 
     try {
       await refreshProgress();
       showDashboard();
-
-    } catch (err) {
-      console.error('세션 복구 실패:', err);
+    } catch (error) {
+      console.error('세션 복구 실패:',error);
 
       localStorage.removeItem('lsg_participant');
-
       participant = null;
       progress = null;
 
       showOnly('home');
     }
-
   } else {
     showOnly('home');
   }
-
 })();
 </script>
 
